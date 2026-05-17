@@ -1,0 +1,126 @@
+# Viva Questions and Answers
+
+---
+
+## 1. What is Deep Neural Network?
+
+A Deep Neural Network (DNN) is a machine learning model consisting of multiple hidden layers that learn complex patterns from data and perform prediction or classification tasks.
+
+---
+
+## 2. Why is this called a regression problem?
+
+It is called a regression problem because the output is a continuous numerical value, i.e., house price prediction.
+
+---
+
+## 3. What is the Boston Housing Dataset?
+
+The Boston Housing Dataset contains information about houses in Boston such as crime rate, number of rooms, tax rate, etc., used to predict house prices.
+
+---
+
+## 4. What is the target variable in this dataset?
+
+The target variable is MEDV, which represents the median value of owner-occupied homes.
+
+---
+
+## 5. Why do we use TensorFlow?
+
+TensorFlow is used to build, train, and evaluate deep learning and neural network models efficiently.
+
+---
+
+## 6. What is Keras?
+
+Keras is a high-level API of TensorFlow used to create neural network models easily with fewer lines of code.
+
+---
+
+## 7. What is the purpose of data preprocessing?
+
+Data preprocessing prepares raw data for training by handling missing values, scaling data, and splitting the dataset.
+
+---
+
+## 8. Why do we handle missing values?
+
+Missing values can reduce model accuracy and cause errors during training, so they are replaced using suitable methods like mean values.
+
+---
+
+## 9. Why is feature scaling important?
+
+Feature scaling normalizes input data into a similar range, improving model accuracy and training speed.
+
+---
+
+## 10. What is StandardScaler?
+
+StandardScaler is a preprocessing technique that standardizes data by converting it to zero mean and unit variance.
+
+---
+
+## 11. What is the use of train-test split?
+
+Train-test split divides data into training and testing datasets to evaluate model performance on unseen data.
+
+---
+
+## 12. What is an activation function?
+
+An activation function introduces non-linearity into the neural network, allowing it to learn complex patterns.
+
+---
+
+## 13. Why is ReLU used in hidden layers?
+
+ReLU improves training speed, reduces computational complexity, and helps avoid vanishing gradient problems.
+
+---
+
+## 14. Why is there only one neuron in the output layer?
+
+Only one neuron is used because the model predicts a single continuous value, i.e., house price.
+
+---
+
+## 15. What is Mean Squared Error (MSE)?
+
+MSE is a loss function that calculates the average squared difference between actual and predicted values.
+
+---
+
+## 16. What is the Adam optimizer?
+
+Adam is an optimization algorithm used to update model weights efficiently during training.
+
+---
+
+## 17. What is an epoch?
+
+An epoch is one complete iteration of training through the entire dataset.
+
+---
+
+## 18. What is batch size?
+
+Batch size is the number of training samples processed before updating the model weights.
+
+---
+
+## 19. What evaluation metrics are used in this practical?
+
+The evaluation metrics used are:
+
+* MAE (Mean Absolute Error)
+* MSE (Mean Squared Error)
+* RMSE (Root Mean Squared Error)
+* R² Score
+
+---
+
+## 20. What is the difference between machine learning and deep learning?
+
+Machine learning uses algorithms to learn patterns from data, while deep learning uses multi-layer neural networks to learn complex representations automatically.

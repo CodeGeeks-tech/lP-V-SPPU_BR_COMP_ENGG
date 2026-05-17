@@ -1,0 +1,133 @@
+# Viva Questions and Answers
+
+## CUDA Program for Addition of Two Large Vectors
+
+---
+
+## 1. What is CUDA?
+
+CUDA (Compute Unified Device Architecture) is a parallel computing platform developed by NVIDIA that allows programmers to use GPUs for general-purpose computing.
+
+---
+
+## 2. Why is CUDA used?
+
+CUDA is used to perform parallel processing on GPUs, which improves execution speed for large computational tasks.
+
+---
+
+## 3. What is GPU computing?
+
+GPU computing is the use of a Graphics Processing Unit to perform computations in parallel instead of using only the CPU.
+
+---
+
+## 4. What is vector addition?
+
+Vector addition is the process of adding corresponding elements of two vectors to generate a third vector.
+
+---
+
+## 5. Write the formula for vector addition.
+
+[
+C[i] = A[i] + B[i]
+]
+
+---
+
+## 6. What is a CUDA kernel?
+
+A CUDA kernel is a function that runs on the GPU and executes in parallel using multiple threads.
+
+---
+
+## 7. What is a thread in CUDA?
+
+A thread is the smallest execution unit in CUDA that performs operations on individual data elements.
+
+---
+
+## 8. What is a block in CUDA?
+
+A block is a group of threads that execute together on the GPU.
+
+---
+
+## 9. What is a grid in CUDA?
+
+A grid is a collection of blocks used to organize thread execution in CUDA.
+
+---
+
+## 10. What is the purpose of `cuda.grid(1)`?
+
+`cuda.grid(1)` calculates the global thread index for one-dimensional data processing.
+
+---
+
+## 11. Why do we use NumPy arrays in CUDA Python?
+
+NumPy arrays are memory-efficient and compatible with CUDA operations using Numba.
+
+---
+
+## 12. What is Numba?
+
+Numba is a Python library that enables Just-In-Time (JIT) compilation and CUDA GPU programming in Python.
+
+---
+
+## 13. What is the role of `@cuda.jit`?
+
+`@cuda.jit` converts a Python function into a CUDA kernel that runs on the GPU.
+
+---
+
+## 14. Why is synchronization needed in CUDA?
+
+Synchronization ensures all GPU threads complete execution before accessing the output.
+
+---
+
+## 15. What does `cuda.synchronize()` do?
+
+`cuda.synchronize()` waits until all GPU computations are completed.
+
+---
+
+## 16. What are threads per block?
+
+Threads per block define the number of threads grouped together in one CUDA block.
+
+---
+
+## 17. Why is vector addition suitable for parallel processing?
+
+Because each vector element addition is independent and can be computed simultaneously.
+
+---
+
+## 18. What are the advantages of GPU over CPU for parallel tasks?
+
+GPUs provide faster execution, massive parallelism, and better performance for large data computations.
+
+---
+
+## 19. What is parallel computing?
+
+Parallel computing is the simultaneous execution of multiple computations to improve performance.
+
+---
+
+## 20. What are the applications of CUDA?
+
+CUDA is used in:
+
+* Artificial Intelligence
+* Machine Learning
+* Image Processing
+* Scientific Simulations
+* Deep Learning
+* Data Analytics
+* Gaming Graphics

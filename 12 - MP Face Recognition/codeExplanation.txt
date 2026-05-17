@@ -1,0 +1,256 @@
+# Code Explanation – Human Face Recognition Using OpenCV
+
+---
+
+## 1. Import Required Libraries
+
+```python
+import cv2
+import matplotlib.pyplot as plt
+```
+
+### Explanation:
+
+* `cv2` is the OpenCV library used for image processing and face detection.
+* `matplotlib.pyplot` is used to display the final output image.
+
+---
+
+## 2. Load Haar Cascade Classifier
+
+```python
+face_cascade = cv2.CascadeClassifier(
+    cv2.data.haarcascades +
+    'haarcascade_frontalface_default.xml'
+)
+```
+
+### Explanation:
+
+* Haar Cascade is a pre-trained classifier used to detect faces.
+* `haarcascade_frontalface_default.xml` contains trained facial data.
+* `CascadeClassifier()` loads the XML file into the program.
+
+---
+
+## 3. Read Input Image
+
+```python
+img = cv2.imread('True_face.jpg')
+```
+
+### Explanation:
+
+* `cv2.imread()` reads the image from the folder.
+* The image is stored in the variable `img`.
+
+---
+
+## 4. Check Whether Image Exists
+
+```python
+if img is None:
+    print("Image not found")
+    exit()
+```
+
+### Explanation:
+
+* This checks whether the image is loaded successfully.
+* If the image is missing or path is wrong, the program stops.
+
+---
+
+## 5. Resize the Image
+
+```python
+img = cv2.resize(img, (800, 600))
+```
+
+### Explanation:
+
+* Resizes the image to width = 800 and height = 600.
+* Improves display and processing speed.
+
+---
+
+## 6. Convert BGR to RGB
+
+```python
+img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+```
+
+### Explanation:
+
+* OpenCV reads images in BGR format.
+* Matplotlib displays images in RGB format.
+* So conversion is necessary for correct color display.
+
+---
+
+## 7. Convert Image to Grayscale
+
+```python
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+```
+
+### Explanation:
+
+* Converts colored image into grayscale.
+* Face detection works faster and more efficiently on grayscale images.
+
+---
+
+## 8. Detect Faces
+
+```python
+faces = face_cascade.detectMultiScale(
+    gray,
+    scaleFactor=1.1,
+    minNeighbors=5,
+    minSize=(30,30)
+)
+```
+
+### Explanation:
+
+* `detectMultiScale()` detects faces at different sizes.
+* `scaleFactor=1.1`
+
+  * Reduces image size step-by-step for detection.
+* `minNeighbors=5`
+
+  * Higher value improves accuracy and reduces false detection.
+* `minSize=(30,30)`
+
+  * Minimum face size to detect.
+
+---
+
+## 9. Check if Face is Detected
+
+```python
+if len(faces) == 0:
+```
+
+### Explanation:
+
+* Checks whether any face is detected.
+* If no face exists, program displays “Face Not Detected”.
+
+---
+
+## 10. Display “Face Not Detected”
+
+```python
+cv2.putText(
+    img_rgb,
+    "Face NOT Detected",
+    (20, 40),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    1,
+    (255, 0, 0),
+    2
+)
+```
+
+### Explanation:
+
+* `cv2.putText()` writes text on image.
+* Displays “Face NOT Detected” message.
+
+---
+
+## 11. Draw Rectangle Around Face
+
+```python
+for (x, y, w, h) in faces:
+```
+
+### Explanation:
+
+* Loops through all detected faces.
+* `x, y` = top-left coordinates.
+* `w, h` = width and height of face.
+
+---
+
+## 12. Draw Bounding Box
+
+```python
+cv2.rectangle(
+    img_rgb,
+    (x, y),
+    (x + w, y + h),
+    (255, 0, 0),
+    2
+)
+```
+
+### Explanation:
+
+* Draws a rectangle around detected face.
+* `(255,0,0)` represents blue color.
+* `2` is rectangle thickness.
+
+---
+
+## 13. Display “Face Detected”
+
+```python
+cv2.putText(
+    img_rgb,
+    "Face Detected",
+    (x, y - 10),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    0.8,
+    (0, 255, 0),
+    2
+)
+```
+
+### Explanation:
+
+* Displays “Face Detected” above the rectangle.
+* Green color text is used.
+
+---
+
+## 14. Display Final Output
+
+```python
+plt.imshow(img_rgb)
+plt.title("Human Face Detection")
+plt.axis("off")
+plt.show()
+```
+
+### Explanation:
+
+* `imshow()` displays image.
+* `title()` gives heading.
+* `axis("off")` hides axes.
+* `show()` displays final output window.
+
+---
+
+# Overall Working of Program
+
+1. Load image
+2. Convert to grayscale
+3. Detect human face using Haar Cascade
+4. Draw rectangle around detected face
+5. Display result
+
+---
+
+# Final Output
+
+* If face present:
+
+  * Rectangle drawn around face
+  * “Face Detected” displayed
+
+* If face absent:
+
+  * “Face NOT Detected” displayed

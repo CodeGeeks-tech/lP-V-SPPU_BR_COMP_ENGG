@@ -1,0 +1,71 @@
+1. Deep Neural Network (DNN)
+
+Deep Neural Network is an advanced form of Artificial Neural Network that contains multiple hidden layers between input and output layers. These hidden layers help the model learn complex patterns from data. DNN is widely used in applications like image recognition, speech processing, natural language processing, and recommendation systems. In this practical, DNN is used to classify movie reviews into positive and negative sentiments.
+
+2. Binary Classification
+
+Binary classification is a machine learning task where data is classified into two categories only. In this practical, movie reviews are classified as either positive or negative. The output layer of the neural network contains one neuron with sigmoid activation, which produces output values between 0 and 1 for binary prediction.
+
+3. IMDB Dataset
+
+The IMDB dataset is a popular dataset used for sentiment analysis tasks. It contains thousands of movie reviews labeled as positive or negative. The dataset is useful for training machine learning and deep learning models to understand human sentiments from textual data.
+
+4. Natural Language Processing (NLP)
+
+Natural Language Processing is a branch of Artificial Intelligence that enables computers to understand, process, and analyze human language. NLP techniques are used in chatbots, translation systems, speech recognition, and sentiment analysis. In this practical, NLP techniques are used to preprocess and analyze movie reviews.
+
+5. Text Preprocessing
+
+Text preprocessing is the process of cleaning and preparing raw text data before giving it to a machine learning model. It includes converting text to lowercase, removing HTML tags, punctuation marks, special symbols, and unnecessary spaces. Proper preprocessing improves model accuracy and performance.
+
+6. TF-IDF Vectorization
+
+TF-IDF (Term Frequency–Inverse Document Frequency) is a technique used to convert text into numerical feature vectors. It measures how important a word is in a document relative to the entire dataset. TF-IDF helps the neural network understand textual data mathematically for training and prediction.
+
+7. Training Dataset and Testing Dataset
+
+The dataset is divided into training data and testing data. Training data is used to train the neural network model, while testing data is used to evaluate the model’s performance on unseen data. Usually, 80% data is used for training and 20% for testing.
+
+8. Hidden Layers
+
+Hidden layers are intermediate layers present between input and output layers in a neural network. These layers perform mathematical operations and feature extraction. More hidden layers allow the model to learn complex patterns from the dataset.
+
+9. ReLU Activation Function
+
+ReLU (Rectified Linear Unit) is an activation function widely used in hidden layers of neural networks. It returns the input directly if it is positive; otherwise, it returns zero. ReLU improves training speed and helps solve the vanishing gradient problem.
+
+10. Sigmoid Activation Function
+
+Sigmoid activation function is mainly used in binary classification problems. It converts output values into a range between 0 and 1. If the output is closer to 1, the review is classified as positive; otherwise, it is classified as negative.
+
+11. Adam Optimizer
+
+Adam (Adaptive Moment Estimation) is an optimization algorithm used to update neural network weights during training. It combines the advantages of Momentum and RMSProp optimizers, making training faster and more efficient.
+
+12. Binary Crossentropy Loss Function
+
+Binary Crossentropy is a loss function used in binary classification tasks. It measures the difference between actual output and predicted output. The objective of training is to minimize this loss value to improve prediction accuracy.
+
+13. Epoch
+
+An epoch refers to one complete cycle through the entire training dataset during model training. Multiple epochs help the model learn better patterns from the data and improve prediction performance.
+
+14. Batch Size
+
+Batch size represents the number of training samples processed before updating the model weights. Smaller batch sizes require less memory, while larger batch sizes can speed up training.
+
+15. Model Evaluation
+
+Model evaluation is the process of checking the performance of the trained neural network using testing data. Accuracy, loss, precision, and recall are commonly used evaluation metrics. In this practical, accuracy is used to evaluate the sentiment classification model.
+
+16. Sentiment Analysis
+
+Sentiment analysis is the process of identifying emotions or opinions from textual data. It is widely used in social media analysis, product review systems, customer feedback analysis, and recommendation systems. In this practical, sentiment analysis is performed on movie reviews.
+
+17. TensorFlow
+
+TensorFlow is an open-source deep learning framework developed by Google. It provides tools and libraries for building and training neural networks. TensorFlow is widely used for AI and machine learning applications.
+
+18. Keras
+
+Keras is a high-level deep learning API integrated with TensorFlow. It simplifies the process of creating neural network models using simple and readable code. In this practical, Keras is used to build and train the Deep Neural Network model.

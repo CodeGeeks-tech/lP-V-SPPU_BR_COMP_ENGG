@@ -1,0 +1,125 @@
+# Viva Questions and Answers
+
+---
+
+## 1. What is Parallel Computing?
+
+Parallel computing is a technique in which multiple tasks are executed simultaneously using multiple processors or cores to reduce execution time and improve performance.
+
+---
+
+## 2. What is MPI?
+
+MPI (Message Passing Interface) is a standard communication protocol used for parallel programming where multiple processes communicate through message passing.
+
+---
+
+## 3. What is the full form of MPI?
+
+MPI stands for Message Passing Interface.
+
+---
+
+## 4. What is Quick Sort?
+
+Quick Sort is a divide-and-conquer sorting algorithm that selects a pivot element and partitions the array into smaller and larger elements recursively.
+
+---
+
+## 5. What is the average time complexity of Quick Sort?
+
+The average time complexity of Quick Sort is (O(n \log n)).
+
+---
+
+## 6. What is the worst-case time complexity of Quick Sort?
+
+The worst-case time complexity of Quick Sort is (O(n^2)).
+
+---
+
+## 7. What is a pivot element in Quick Sort?
+
+A pivot is an element selected from the array used to partition the array into smaller and larger subarrays.
+
+---
+
+## 8. What is mpi4py?
+
+`mpi4py` is a Python library that provides MPI bindings for implementing parallel programming in Python.
+
+---
+
+## 9. What is the purpose of `COMM_WORLD` in MPI?
+
+`COMM_WORLD` is the default communicator in MPI that includes all participating processes.
+
+---
+
+## 10. What is rank in MPI?
+
+Rank is the unique ID assigned to each process in MPI.
+
+---
+
+## 11. What is the purpose of `Get_rank()`?
+
+`Get_rank()` returns the rank or ID of the current process.
+
+---
+
+## 12. What is the purpose of `Get_size()`?
+
+`Get_size()` returns the total number of processes participating in execution.
+
+---
+
+## 13. What is scatter operation in MPI?
+
+Scatter distributes chunks of data from the root process to all other processes.
+
+---
+
+## 14. What is gather operation in MPI?
+
+Gather collects data from all processes back to the root process.
+
+---
+
+## 15. Why is parallel execution sometimes slower for small datasets?
+
+Parallel execution may be slower due to communication overhead and process management overhead in MPI.
+
+---
+
+## 16. What is speedup in parallel computing?
+
+Speedup is the ratio of sequential execution time to parallel execution time.
+
+[
+\text{Speedup} = \frac{\text{Sequential Time}}{\text{Parallel Time}}
+]
+
+---
+
+## 17. What is communication overhead?
+
+Communication overhead is the extra time spent exchanging data between processes during parallel execution.
+
+---
+
+## 18. Why is MPI used in High Performance Computing?
+
+MPI efficiently supports distributed parallel processing and scalable communication between processes, making it suitable for HPC applications.
+
+---
+
+## 19. What is the role of NumPy in this practical?
+
+NumPy is used for array creation, array manipulation, and efficient numerical computations.
+
+---
+
+## 20. What conclusion did you obtain from this practical?
+
+The practical demonstrated the implementation of Parallel Quick Sort using MPI and showed how parallel processing can improve performance for large datasets, although communication overhead may reduce performance for small datasets.

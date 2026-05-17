@@ -1,0 +1,128 @@
+# Practical No. 2
+
+# Parallel Depth First Search (DFS) using OpenMP
+
+---
+
+# Aim
+
+To design and implement Depth First Search (DFS) traversal on an undirected graph using OpenMP for parallel processing.
+
+---
+
+# Theory
+
+Depth First Search (DFS) is a graph traversal algorithm used to visit all vertices of a graph systematically. It starts from a source vertex and explores as far as possible along each branch before backtracking. DFS can be implemented using recursion or stack data structure.
+
+In this practical, iterative DFS is implemented using a stack. The graph is represented using an adjacency list. OpenMP is used to introduce parallelism while processing neighboring vertices of a node. The `#pragma omp parallel for` directive distributes loop iterations among multiple threads, improving performance for large graphs.
+
+A critical section is used to avoid race conditions when multiple threads access the shared stack simultaneously.
+
+Applications of DFS include:
+
+* Path finding
+* Cycle detection
+* Connected component detection
+* Topological sorting
+* Network analysis
+
+---
+
+# Algorithm
+
+## Algorithm: Parallel DFS using OpenMP
+
+1. Start
+2. Input number of vertices and edges
+3. Create graph using adjacency list
+4. Insert edges into the graph
+5. Input starting vertex
+6. Create:
+
+   * Stack `st`
+   * Visited map `visited`
+7. Push starting vertex into stack
+8. Repeat until stack becomes empty:
+
+   * Pop top vertex from stack
+   * If vertex is not visited:
+
+     * Mark it visited
+     * Print vertex
+     * Traverse all adjacent vertices in parallel using OpenMP
+     * Push unvisited neighbors into stack
+9. Stop
+
+---
+
+# Flowchart
+
+```text id="ot8zlc"
+                +------------------+
+                |      Start       |
+                +------------------+
+                          |
+                          v
+          +--------------------------------+
+          | Input Vertices and Edges       |
+          +--------------------------------+
+                          |
+                          v
+          +--------------------------------+
+          | Create Undirected Graph        |
+          +--------------------------------+
+                          |
+                          v
+          +--------------------------------+
+          | Input Starting Vertex          |
+          +--------------------------------+
+                          |
+                          v
+          +--------------------------------+
+          | Push Start Vertex into Stack   |
+          +--------------------------------+
+                          |
+                          v
+                +------------------+
+                | Stack Empty ?    |
+                +------------------+
+                    | Yes      | No
+                    |          v
+                    |   +-------------------+
+                    |   | Pop Vertex        |
+                    |   +-------------------+
+                    |             |
+                    |             v
+                    |   +-------------------+
+                    |   | Visited ?         |
+                    |   +-------------------+
+                    |        | Yes   | No
+                    |        |       v
+                    |        | +------------------+
+                    |        | | Mark Visited    |
+                    |        | +------------------+
+                    |        |          |
+                    |        |          v
+                    |        | +------------------+
+                    |        | | Print Vertex     |
+                    |        | +------------------+
+                    |        |          |
+                    |        |          v
+                    |        | +----------------------+
+                    |        | | Parallel Neighbor    |
+                    |        | | Traversal using OMP  |
+                    |        | +----------------------+
+                    |        |          |
+                    |        +----------+
+                    |
+                    v
+             +--------------+
+             |    Stop      |
+             +--------------+
+```
+
+---
+
+# Conclusion
+
+Thus, Depth First Search traversal on an undirected graph was successfully implemented using OpenMP. Parallel processing was achieved while exploring neighboring vertices, demonstrating the concept of parallel graph traversal.

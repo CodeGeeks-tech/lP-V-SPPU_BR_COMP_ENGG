@@ -1,0 +1,272 @@
+# Practical No. 10
+
+# Convolutional Neural Network (CNN) using Fashion MNIST Dataset
+
+---
+
+# Aim
+
+To implement a Convolutional Neural Network (CNN) using TensorFlow and Keras to classify Fashion MNIST dataset images into different clothing categories.
+
+---
+
+# Theory
+
+## Convolutional Neural Network (CNN)
+
+A Convolutional Neural Network (CNN) is a deep learning algorithm mainly used for image processing and classification tasks. CNN automatically extracts important features from images using convolution operations and learns patterns efficiently.
+
+CNN consists of multiple layers such as:
+
+### 1. Convolution Layer
+
+* Applies filters/kernels on input images.
+* Extracts features like edges, textures, and shapes.
+
+### 2. Activation Function (ReLU)
+
+* Introduces non-linearity.
+* Removes negative values.
+
+### 3. Pooling Layer
+
+* Reduces image dimensions.
+* Helps reduce computation and overfitting.
+
+### 4. Flatten Layer
+
+* Converts 2D feature maps into 1D vectors.
+
+### 5. Dense Layer
+
+* Fully connected layer used for classification.
+
+### 6. Softmax Layer
+
+* Produces probability distribution for multiple classes.
+
+---
+
+# Fashion MNIST Dataset
+
+Fashion MNIST is a dataset containing grayscale images of fashion products of size 28×28 pixels.
+
+It contains 10 categories:
+
+1. T-shirt/top
+2. Trouser
+3. Pullover
+4. Dress
+5. Coat
+6. Sandal
+7. Shirt
+8. Sneaker
+9. Bag
+10. Ankle boot
+
+---
+
+# Software Requirements
+
+* Python
+* TensorFlow
+* Keras
+* NumPy
+* Pandas
+* Matplotlib
+* Jupyter Notebook
+
+---
+
+# Hardware Requirements
+
+* Processor: Intel i3 or above
+* RAM: 4 GB minimum
+* Operating System: Windows/Linux
+
+---
+
+# Algorithm
+
+1. Import required libraries.
+2. Load Fashion MNIST dataset.
+3. Separate features and labels.
+4. Normalize pixel values between 0 and 1.
+5. Reshape images into CNN format (28×28×1).
+6. Split dataset into training and testing data.
+7. Create CNN model using:
+
+   * Convolution layer
+   * MaxPooling layer
+   * Flatten layer
+   * Dense layer
+8. Compile the model using optimizer and loss function.
+9. Train the CNN model using training dataset.
+10. Evaluate model accuracy using test dataset.
+11. Predict clothing categories for test images.
+12. Display predicted outputs.
+
+---
+
+# Flowchart
+
+```text
+                START
+                   |
+                   v
+      Import Required Libraries
+                   |
+                   v
+      Load Fashion MNIST Dataset
+                   |
+                   v
+      Preprocess Dataset
+ (Normalization and Reshaping)
+                   |
+                   v
+      Split Train and Test Data
+                   |
+                   v
+         Build CNN Model
+                   |
+                   v
+          Compile Model
+                   |
+                   v
+           Train Model
+                   |
+                   v
+          Evaluate Accuracy
+                   |
+                   v
+         Predict Categories
+                   |
+                   v
+            Display Output
+                   |
+                   v
+                 END
+```
+
+---
+
+# Program
+
+```python
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from tensorflow import keras
+
+# Load dataset
+data = pd.read_csv("fashion-mnist_test.csv")
+
+# Separate labels and features
+y = data['label']
+X = data.drop('label', axis=1)
+
+# Normalize data
+X = X / 255.0
+
+# Reshape data
+X = X.values.reshape(-1,28,28,1)
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# CNN Model
+model = keras.Sequential([
+
+    keras.layers.Conv2D(
+        32,(3,3),
+        activation='relu',
+        input_shape=(28,28,1)
+    ),
+
+    keras.layers.MaxPooling2D((2,2)),
+
+    keras.layers.Conv2D(
+        64,(3,3),
+        activation='relu'
+    ),
+
+    keras.layers.MaxPooling2D((2,2)),
+
+    keras.layers.Flatten(),
+
+    keras.layers.Dense(
+        128,
+        activation='relu'
+    ),
+
+    keras.layers.Dropout(0.2),
+
+    keras.layers.Dense(
+        10,
+        activation='softmax'
+    )
+])
+
+# Compile model
+model.compile(
+    optimizer='adam',
+    loss='sparse_categorical_crossentropy',
+    metrics=['accuracy']
+)
+
+# Train model
+model.fit(
+    X_train,
+    y_train,
+    epochs=5
+)
+
+# Evaluate model
+test_loss, test_acc = model.evaluate(X_test, y_test)
+
+print("Accuracy:", test_acc)
+
+# Prediction
+predictions = model.predict(X_test)
+
+# Display sample prediction
+class_names = [
+'T-shirt/top',
+'Trouser',
+'Pullover',
+'Dress',
+'Coat',
+'Sandal',
+'Shirt',
+'Sneaker',
+'Bag',
+'Ankle boot'
+]
+
+plt.imshow(X_test[0].reshape(28,28), cmap='gray')
+plt.title(class_names[np.argmax(predictions[0])])
+plt.show()
+```
+
+---
+
+# Output
+
+* CNN model is trained successfully.
+* Fashion clothing images are classified into correct categories.
+* Accuracy is displayed.
+
+Example:
+
+```text
+Accuracy: 0.89
+```
+
+---
+
+# Result
+
+Thus, a Convolutional Neural Network (CNN) model was successfully implemented using the Fashion MNIST dataset to classify fashion clothing images into different categories with good accuracy.

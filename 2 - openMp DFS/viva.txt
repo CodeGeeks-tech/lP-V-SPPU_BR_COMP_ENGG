@@ -1,0 +1,121 @@
+# Viva Questions and Answers – Parallel DFS using OpenMP
+
+---
+
+## 1. What is a graph?
+
+A graph is a non-linear data structure consisting of vertices and edges used to represent relationships between objects.
+
+---
+
+## 2. What is DFS?
+
+Depth First Search (DFS) is a graph traversal algorithm that explores one branch completely before backtracking.
+
+---
+
+## 3. Which data structure is used in iterative DFS?
+
+Stack data structure is used in iterative DFS.
+
+---
+
+## 4. What is the difference between DFS and BFS?
+
+DFS explores depth-wise using a stack, while BFS explores level-wise using a queue.
+
+---
+
+## 5. What is an adjacency list?
+
+An adjacency list is a graph representation where each vertex stores a list of its neighboring vertices.
+
+---
+
+## 6. Why is adjacency list preferred over adjacency matrix?
+
+Adjacency list uses less memory for sparse graphs and provides efficient traversal.
+
+---
+
+## 7. What is OpenMP?
+
+OpenMP is an API used for parallel programming in C, C++, and Fortran using compiler directives.
+
+---
+
+## 8. What is parallel programming?
+
+Parallel programming is the execution of multiple tasks simultaneously using multiple processors or threads.
+
+---
+
+## 9. Which OpenMP directive is used in this program?
+
+`#pragma omp parallel for` is used.
+
+---
+
+## 10. Why is a critical section used?
+
+A critical section prevents multiple threads from accessing shared resources simultaneously and avoids race conditions.
+
+---
+
+## 11. What is a race condition?
+
+A race condition occurs when multiple threads modify shared data simultaneously without synchronization.
+
+---
+
+## 12. What is multithreading?
+
+Multithreading is the concurrent execution of multiple threads within a program.
+
+---
+
+## 13. What type of graph is used in this practical?
+
+An undirected graph is used.
+
+---
+
+## 14. How is an undirected graph represented in the program?
+
+Each edge is added in both directions in the adjacency list.
+
+---
+
+## 15. What is the time complexity of DFS?
+
+The time complexity of DFS is (O(V + E)).
+
+---
+
+## 16. Why is stack used in DFS?
+
+Stack follows Last In First Out (LIFO) order which supports depth-wise traversal.
+
+---
+
+## 17. What is the purpose of the visited array/map?
+
+It prevents revisiting the same vertex multiple times.
+
+---
+
+## 18. What are applications of DFS?
+
+DFS is used in cycle detection, path finding, maze solving, connected components, and topological sorting.
+
+---
+
+## 19. What happens if visited nodes are not tracked?
+
+The traversal may enter an infinite loop in cyclic graphs.
+
+---
+
+## 20. What is the advantage of OpenMP in DFS?
+
+OpenMP improves performance by processing neighboring vertices concurrently using multiple threads.

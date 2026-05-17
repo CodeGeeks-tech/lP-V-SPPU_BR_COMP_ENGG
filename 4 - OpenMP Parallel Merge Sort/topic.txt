@@ -1,0 +1,81 @@
+# Merge Sort
+
+Merge Sort is a sorting algorithm based on the Divide and Conquer technique. It divides the array into smaller subarrays until each subarray contains only one element. These subarrays are then merged in a sorted manner to form the final sorted array. Merge Sort has a time complexity of (O(n \log n)), making it efficient for large datasets. It is a stable sorting algorithm because it preserves the relative order of equal elements.
+
+---
+
+# Sequential Merge Sort
+
+Sequential Merge Sort performs all sorting operations one after another using a single processor or thread. The array is recursively divided into two halves, and each half is sorted separately before merging them back together. Since only one thread executes the program, the algorithm is simple and easy to implement, but execution time may increase for large datasets because no parallelism is used.
+
+---
+
+# Parallel Merge Sort
+
+Parallel Merge Sort improves the performance of Merge Sort by executing different parts of the algorithm simultaneously using multiple threads. The left and right halves of the array are sorted in parallel, reducing total execution time for large inputs. Parallel Merge Sort is widely used in high-performance computing and multicore systems where tasks can be distributed among processors for faster computation.
+
+---
+
+# OpenMP
+
+OpenMP (Open Multi-Processing) is an API used for parallel programming in C, C++, and Fortran. It provides compiler directives, library routines, and environment variables for creating and managing threads in shared memory systems. OpenMP simplifies parallel programming by allowing programmers to add parallelism to existing sequential programs using directives such as `#pragma omp parallel` and `#pragma omp sections`.
+
+---
+
+# OpenMP Parallel Sections
+
+`#pragma omp parallel sections` is an OpenMP directive used to divide work into independent sections that can run simultaneously on different threads. In Parallel Merge Sort, one section handles sorting of the left half of the array while another section handles sorting of the right half. This helps in utilizing multiple processors effectively and improves execution speed.
+
+---
+
+# Merge Function
+
+The merge function combines two sorted subarrays into a single sorted array. It compares elements from both subarrays one by one and places them in correct order into the original array. The merge process is the most important part of Merge Sort because it ensures the final output remains sorted after recursive division.
+
+---
+
+# Divide and Conquer Technique
+
+Divide and Conquer is a problem-solving approach in which a large problem is divided into smaller subproblems, each subproblem is solved independently, and their solutions are combined to obtain the final result. Merge Sort uses this technique by recursively dividing the array into halves and merging them after sorting. This approach improves efficiency and simplifies complex problems.
+
+---
+
+# Recursion
+
+Recursion is a programming technique in which a function calls itself repeatedly until a base condition is satisfied. Merge Sort uses recursion to continuously divide the array into smaller halves. Recursive implementation makes the code compact and suitable for Divide and Conquer algorithms, although excessive recursion may increase memory usage due to function call stacks.
+
+---
+
+# Execution Time Measurement
+
+Execution time measurement is used to compare the performance of sequential and parallel algorithms. In this practical, the OpenMP function `omp_get_wtime()` is used to record the start and end times of execution. The difference between these values gives the total execution time in seconds. Measuring execution time helps analyze the efficiency and speedup achieved through parallel processing.
+
+---
+
+# Multithreading
+
+Multithreading is the process of executing multiple threads concurrently within a program. Each thread performs a separate task independently. In Parallel Merge Sort, multiple threads sort different parts of the array simultaneously. Multithreading improves CPU utilization and reduces computation time, especially on multicore processors.
+
+---
+
+# Performance Comparison
+
+Performance comparison involves analyzing the execution speed of sequential and parallel algorithms. Sequential algorithms use a single thread, whereas parallel algorithms utilize multiple threads to perform tasks concurrently. For large datasets, parallel algorithms generally provide better performance and reduced execution time. However, for small datasets, thread creation overhead may reduce the benefit of parallel execution.
+
+---
+
+# Time Complexity of Merge Sort
+
+The time complexity of Merge Sort in best, average, and worst cases is (O(n \log n)). The array is divided into halves recursively, resulting in (\log n) levels of recursion, and merging at each level requires (O(n)) operations. This consistent performance makes Merge Sort efficient and suitable for large-scale applications.
+
+---
+
+# Space Complexity of Merge Sort
+
+Merge Sort requires additional memory for temporary arrays used during the merge process. Therefore, its space complexity is (O(n)). Although it uses extra memory, Merge Sort provides stable and predictable performance, which makes it useful in applications where stability is important.
+
+---
+
+# Applications of Parallel Merge Sort
+
+Parallel Merge Sort is widely used in scientific computing, big data processing, database management systems, cloud computing, and parallel processing systems. It is useful in applications that require sorting of very large datasets efficiently using multicore processors or distributed computing environments.

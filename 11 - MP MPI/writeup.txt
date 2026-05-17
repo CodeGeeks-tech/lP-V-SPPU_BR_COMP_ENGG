@@ -1,0 +1,110 @@
+# Aim
+
+To implement and evaluate the performance enhancement of Parallel Quick Sort Algorithm using MPI (Message Passing Interface) in Python.
+
+---
+
+# Theory
+
+Quick Sort is a divide-and-conquer sorting algorithm that selects a pivot element and partitions the array into smaller subarrays based on the pivot value. The process is recursively repeated until the array becomes sorted. Quick Sort is widely used because of its average-case time complexity of (O(n \log n)).
+
+MPI (Message Passing Interface) is a parallel programming standard used for communication between multiple processes in distributed and parallel computing environments. In parallel Quick Sort using MPI, the input array is divided into chunks and distributed among multiple processes. Each process independently sorts its assigned chunk using Quick Sort. The sorted chunks are then gathered and merged to obtain the final sorted array.
+
+Parallel processing improves computational efficiency for large datasets by utilizing multiple processors simultaneously. MPI functions such as `scatter()` and `gather()` are used for distributing and collecting data among processes.
+
+---
+
+# Algorithm
+
+1. Start the program.
+2. Initialize MPI environment.
+3. Get rank and size of processes.
+4. Root process creates the input array.
+5. Measure sequential Quick Sort execution time.
+6. Divide array into chunks using `array_split()`.
+7. Scatter chunks among all processes using MPI.
+8. Each process performs local Quick Sort.
+9. Gather sorted chunks at root process.
+10. Merge gathered chunks and perform final sorting.
+11. Measure parallel execution time.
+12. Calculate speedup using:
+
+[
+\text{Speedup} = \frac{\text{Sequential Time}}{\text{Parallel Time}}
+]
+
+13. Display sorted arrays and execution times.
+14. Stop the program.
+
+---
+
+# Flowchart
+
+```text
+            +------------------+
+            |      Start       |
+            +------------------+
+                     |
+                     v
+        +------------------------+
+        | Initialize MPI         |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Create Input Array     |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Sequential Quick Sort  |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Divide Array into      |
+        | Chunks                 |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Scatter Chunks using   |
+        | MPI                    |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Local Quick Sort on    |
+        | Each Process           |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Gather Sorted Chunks   |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Merge and Final Sort   |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Calculate Speedup      |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Display Results        |
+        +------------------------+
+                     |
+                     v
+            +------------------+
+            |       End        |
+            +------------------+
+```
+
+
+# Conclusion
+
+The Parallel Quick Sort Algorithm was successfully implemented using MPI in Python. The program demonstrated how data can be distributed among multiple processes using MPI communication functions such as `scatter()` and `gather()`. Sequential and parallel execution times were measured and compared to evaluate performance enhancement. For small datasets, parallel execution may take more time due to communication overhead, while for large datasets, parallel processing can significantly improve performance. This practical helped in understanding parallel computing concepts, MPI programming, process communication, and performance evaluation of parallel algorithms.

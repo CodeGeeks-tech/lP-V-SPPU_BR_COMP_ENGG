@@ -1,0 +1,387 @@
+# Code Explanation
+
+# CNN using Fashion MNIST Dataset
+
+---
+
+# 1. Importing Required Libraries
+
+```python
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from tensorflow import keras
+```
+
+### Explanation:
+
+* `pandas` is used to load and manage dataset tables.
+* `numpy` is used for numerical operations.
+* `matplotlib` is used to display images and graphs.
+* `train_test_split` is used to divide dataset into training and testing data.
+* `keras` is used to build and train the CNN model.
+
+---
+
+# 2. Loading Dataset
+
+```python
+data = pd.read_csv("fashion-mnist_test.csv")
+```
+
+### Explanation:
+
+* Reads the Fashion MNIST CSV file.
+* Stores dataset into variable `data`.
+* Dataset contains:
+
+  * `label` column → clothing category
+  * remaining columns → image pixel values
+
+---
+
+# 3. Separating Features and Labels
+
+```python
+y = data['label']
+X = data.drop('label', axis=1)
+```
+
+### Explanation:
+
+* `y` stores output labels/classes.
+* `X` stores image pixel data.
+* `drop()` removes label column from input features.
+
+---
+
+# 4. Normalization
+
+```python
+X = X / 255.0
+```
+
+### Explanation:
+
+* Pixel values range from 0 to 255.
+* Dividing by 255 converts values into range 0–1.
+* Improves CNN training speed and accuracy.
+
+---
+
+# 5. Reshaping Images
+
+```python
+X = X.values.reshape(-1, 28, 28, 1)
+```
+
+### Explanation:
+
+* CNN requires images in multidimensional format.
+* `28 × 28` → image size
+* `1` → grayscale channel
+* `-1` automatically adjusts number of images.
+
+Final shape becomes:
+
+```text
+(Number_of_images, 28, 28, 1)
+```
+
+---
+
+# 6. Splitting Dataset
+
+```python
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+```
+
+### Explanation:
+
+* Splits dataset into:
+
+  * Training data → 80%
+  * Testing data → 20%
+* Training data teaches model.
+* Testing data checks model accuracy.
+* `random_state=42` ensures same split every run.
+
+---
+
+# 7. Creating CNN Model
+
+```python
+model = keras.Sequential([
+```
+
+### Explanation:
+
+* `Sequential()` creates layer-by-layer neural network.
+
+---
+
+# 8. First Convolution Layer
+
+```python
+keras.layers.Conv2D(
+    32,(3,3),
+    activation='relu',
+    input_shape=(28,28,1)
+),
+```
+
+### Explanation:
+
+* `32` filters are applied.
+* `(3,3)` is filter size.
+* Extracts image features like edges and patterns.
+* `ReLU` activation adds non-linearity.
+* `input_shape` defines image dimensions.
+
+---
+
+# 9. First MaxPooling Layer
+
+```python
+keras.layers.MaxPooling2D((2,2)),
+```
+
+### Explanation:
+
+* Reduces feature map size.
+* Keeps important features only.
+* Reduces computation and overfitting.
+
+---
+
+# 10. Second Convolution Layer
+
+```python
+keras.layers.Conv2D(
+    64,(3,3),
+    activation='relu'
+),
+```
+
+### Explanation:
+
+* Uses 64 filters for deeper feature extraction.
+* Learns more complex patterns from images.
+
+---
+
+# 11. Second MaxPooling Layer
+
+```python
+keras.layers.MaxPooling2D((2,2)),
+```
+
+### Explanation:
+
+* Further reduces dimensions.
+* Improves efficiency.
+
+---
+
+# 12. Flatten Layer
+
+```python
+keras.layers.Flatten(),
+```
+
+### Explanation:
+
+* Converts 2D feature maps into 1D vector.
+* Required before dense layers.
+
+Example:
+
+```text
+28×28 matrix → single long vector
+```
+
+---
+
+# 13. Dense Hidden Layer
+
+```python
+keras.layers.Dense(
+    128,
+    activation='relu'
+),
+```
+
+### Explanation:
+
+* Fully connected layer.
+* Contains 128 neurons.
+* Learns high-level image features.
+
+---
+
+# 14. Dropout Layer
+
+```python
+keras.layers.Dropout(0.2),
+```
+
+### Explanation:
+
+* Randomly disables 20% neurons during training.
+* Prevents overfitting.
+* Improves generalization.
+
+---
+
+# 15. Output Layer
+
+```python
+keras.layers.Dense(
+    10,
+    activation='softmax'
+)
+```
+
+### Explanation:
+
+* Final classification layer.
+* `10` neurons represent 10 clothing categories.
+* `Softmax` converts outputs into probabilities.
+
+---
+
+# 16. Compiling Model
+
+```python
+model.compile(
+    optimizer='adam',
+    loss='sparse_categorical_crossentropy',
+    metrics=['accuracy']
+)
+```
+
+### Explanation:
+
+* `Adam` optimizer improves training speed.
+* `Loss function` measures prediction error.
+* `Accuracy` tracks model performance.
+
+---
+
+# 17. Training the Model
+
+```python
+model.fit(
+    X_train,
+    y_train,
+    epochs=5
+)
+```
+
+### Explanation:
+
+* Trains CNN using training data.
+* `epochs=5` means dataset passes through model 5 times.
+* Model gradually improves accuracy.
+
+---
+
+# 18. Evaluating Model
+
+```python
+test_loss, test_acc = model.evaluate(X_test, y_test)
+```
+
+### Explanation:
+
+* Tests model using unseen data.
+* Returns:
+
+  * loss
+  * accuracy
+
+---
+
+# 19. Printing Accuracy
+
+```python
+print("Accuracy:", test_acc)
+```
+
+### Explanation:
+
+* Displays classification accuracy of CNN model.
+
+Example:
+
+```text
+Accuracy: 0.89
+```
+
+Means model predicts correctly about 89% of the time.
+
+---
+
+# 20. Making Predictions
+
+```python
+predictions = model.predict(X_test)
+```
+
+### Explanation:
+
+* Predicts clothing category probabilities for test images.
+
+---
+
+# 21. Defining Class Names
+
+```python
+class_names = [
+'T-shirt/top',
+'Trouser',
+'Pullover',
+'Dress',
+'Coat',
+'Sandal',
+'Shirt',
+'Sneaker',
+'Bag',
+'Ankle boot'
+]
+```
+
+### Explanation:
+
+* Stores category names corresponding to output labels.
+
+---
+
+# 22. Displaying Predicted Image
+
+```python
+plt.imshow(X_test[0].reshape(28,28), cmap='gray')
+plt.title(class_names[np.argmax(predictions[0])])
+plt.show()
+```
+
+### Explanation:
+
+* Displays test image.
+* `argmax()` finds highest prediction probability.
+* Shows predicted clothing category as title.
+
+---
+
+# Overall Working of Program
+
+1. Load Fashion MNIST dataset
+2. Preprocess image data
+3. Build CNN architecture
+4. Train model using training data
+5. Test model accuracy
+6. Predict clothing categories
+7. Display output image and prediction

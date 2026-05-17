@@ -1,0 +1,423 @@
+# Code Explanation
+
+---
+
+# 1. Importing Required Libraries
+
+```python
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import re
+```
+
+### Explanation:
+
+* `numpy` is used for numerical operations.
+* `pandas` is used to load and manipulate dataset.
+* `matplotlib` is used for plotting graphs.
+* `re` is used for regular expression operations during text cleaning.
+
+---
+
+```python
+from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import TfidfVectorizer
+```
+
+### Explanation:
+
+* `train_test_split` divides dataset into training and testing data.
+* `TfidfVectorizer` converts text data into numerical vectors.
+
+---
+
+```python
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense
+```
+
+### Explanation:
+
+* `Sequential` is used to create neural network layer-by-layer.
+* `Dense` creates fully connected neural network layers.
+
+---
+
+# 2. Loading Dataset
+
+```python
+df = pd.read_csv("IMDB Dataset.csv")
+```
+
+### Explanation:
+
+This line loads the IMDB movie review dataset into a Pandas DataFrame.
+
+---
+
+```python
+df.head()
+```
+
+### Explanation:
+
+Displays first five rows of dataset.
+
+---
+
+# 3. Text Preprocessing
+
+```python
+def clean_text(text):
+```
+
+### Explanation:
+
+Creates a function for cleaning review text.
+
+---
+
+```python
+text = text.lower()
+```
+
+### Explanation:
+
+Converts all text into lowercase to maintain consistency.
+
+---
+
+```python
+text = re.sub(r'<.*?>', '', text)
+```
+
+### Explanation:
+
+Removes HTML tags from reviews.
+
+---
+
+```python
+text = re.sub(r'[^a-zA-Z\s]', '', text)
+```
+
+### Explanation:
+
+Removes special symbols, punctuation, and numbers.
+
+---
+
+```python
+return text
+```
+
+### Explanation:
+
+Returns cleaned text.
+
+---
+
+```python
+df['review'] = df['review'].apply(clean_text)
+```
+
+### Explanation:
+
+Applies preprocessing function to all movie reviews.
+
+---
+
+# 4. Label Encoding
+
+```python
+df['sentiment'] = df['sentiment'].map({'positive':1, 'negative':0})
+```
+
+### Explanation:
+
+Converts:
+
+* positive → 1
+* negative → 0
+
+This helps neural network understand output labels numerically.
+
+---
+
+# 5. Splitting Input and Output
+
+```python
+X = df['review']
+y = df['sentiment']
+```
+
+### Explanation:
+
+* `X` contains review text.
+* `y` contains sentiment labels.
+
+---
+
+# 6. TF-IDF Vectorization
+
+```python
+vectorizer = TfidfVectorizer(max_features=5000)
+```
+
+### Explanation:
+
+Creates TF-IDF object with maximum 5000 important words.
+
+---
+
+```python
+X = vectorizer.fit_transform(X).toarray()
+```
+
+### Explanation:
+
+Converts text reviews into numerical feature vectors.
+
+---
+
+# 7. Train-Test Split
+
+```python
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+```
+
+### Explanation:
+
+Splits dataset:
+
+* 80% for training
+* 20% for testing
+
+`random_state=42` ensures same split every time.
+
+---
+
+# 8. Creating Deep Neural Network
+
+```python
+model = Sequential()
+```
+
+### Explanation:
+
+Creates empty neural network model.
+
+---
+
+```python
+model.add(Dense(128, activation='relu', input_shape=(X_train.shape[1],)))
+```
+
+### Explanation:
+
+Adds first hidden layer:
+
+* 128 neurons
+* ReLU activation
+* input shape equals number of TF-IDF features
+
+---
+
+```python
+model.add(Dense(64, activation='relu'))
+```
+
+### Explanation:
+
+Adds second hidden layer with:
+
+* 64 neurons
+* ReLU activation
+
+---
+
+```python
+model.add(Dense(1, activation='sigmoid'))
+```
+
+### Explanation:
+
+Adds output layer:
+
+* 1 neuron
+* sigmoid activation for binary classification
+
+---
+
+# 9. Compiling Model
+
+```python
+model.compile(
+    optimizer='adam',
+    loss='binary_crossentropy',
+    metrics=['accuracy']
+)
+```
+
+### Explanation:
+
+* `adam` optimizer improves learning speed.
+* `binary_crossentropy` calculates classification error.
+* `accuracy` measures prediction performance.
+
+---
+
+# 10. Training Model
+
+```python
+history = model.fit(
+    X_train,
+    y_train,
+    epochs=10,
+    batch_size=32,
+    validation_data=(X_test, y_test)
+)
+```
+
+### Explanation:
+
+Trains model using:
+
+* training data
+* 10 epochs
+* batch size 32
+
+Also validates using test data.
+
+---
+
+# 11. Plotting Accuracy Graph
+
+```python
+plt.plot(history.history['accuracy'])
+plt.plot(history.history['val_accuracy'])
+```
+
+### Explanation:
+
+Plots:
+
+* training accuracy
+* validation accuracy
+
+to visualize model performance.
+
+---
+
+```python
+plt.title('Model Accuracy')
+plt.xlabel('Epoch')
+plt.ylabel('Accuracy')
+```
+
+### Explanation:
+
+Adds graph title and labels.
+
+---
+
+```python
+plt.legend(['Train', 'Validation'])
+plt.show()
+```
+
+### Explanation:
+
+Displays graph with legends.
+
+---
+
+# 12. Evaluating Model
+
+```python
+loss, accuracy = model.evaluate(X_test, y_test)
+```
+
+### Explanation:
+
+Evaluates trained model on unseen testing data.
+
+---
+
+```python
+print("Test Accuracy:", accuracy)
+```
+
+### Explanation:
+
+Prints final model accuracy.
+
+---
+
+# 13. Predicting New Review
+
+```python
+def predict_sentiment(review):
+```
+
+### Explanation:
+
+Creates custom function for predicting sentiment of user review.
+
+---
+
+```python
+review = clean_text(review)
+```
+
+### Explanation:
+
+Cleans input review text.
+
+---
+
+```python
+review_vector = vectorizer.transform([review]).toarray()
+```
+
+### Explanation:
+
+Converts review into TF-IDF vector.
+
+---
+
+```python
+prediction = model.predict(review_vector)
+```
+
+### Explanation:
+
+Model predicts sentiment probability.
+
+---
+
+```python
+if prediction > 0.5:
+    return "Positive Review"
+else:
+    return "Negative Review"
+```
+
+### Explanation:
+
+* value > 0.5 → Positive
+* otherwise → Negative
+
+---
+
+# 14. Example Prediction
+
+```python
+print(predict_sentiment("This movie was amazing"))
+```
+
+### Explanation:
+
+Tests model with custom movie review input.

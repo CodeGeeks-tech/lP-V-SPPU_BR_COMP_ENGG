@@ -1,0 +1,121 @@
+# Viva Questions and Answers – Human Face Recognition Mini Project
+
+---
+
+## 1. What is Human Face Recognition?
+
+Human Face Recognition is a computer vision technique used to detect or identify human faces from images or videos using machine learning and image processing methods.
+
+---
+
+## 2. Which library is used in this project?
+
+The OpenCV library is used for image processing and face detection.
+
+---
+
+## 3. What is OpenCV?
+
+OpenCV stands for Open Source Computer Vision Library. It is used for image processing, object detection, face detection, and video analysis applications.
+
+---
+
+## 4. Which algorithm is used in this project?
+
+The Haar Cascade Classifier algorithm is used for human face detection.
+
+---
+
+## 5. What is Haar Cascade Classifier?
+
+Haar Cascade is a machine learning-based object detection algorithm trained to detect objects such as faces, eyes, and smiles from images.
+
+---
+
+## 6. Why do we convert the image into grayscale?
+
+Grayscale conversion reduces image complexity and improves processing speed because face detection works efficiently on grayscale images.
+
+---
+
+## 7. What is the purpose of `detectMultiScale()`?
+
+`detectMultiScale()` is used to detect faces at different sizes and scales in an image.
+
+---
+
+## 8. What is an XML classifier file?
+
+An XML classifier file contains trained data used by Haar Cascade to detect specific objects like faces.
+
+---
+
+## 9. Which XML file is used in this project?
+
+`haarcascade_frontalface_default.xml` is used for frontal face detection.
+
+---
+
+## 10. What is image processing?
+
+Image processing is the technique of performing operations on images to improve quality or extract useful information.
+
+---
+
+## 11. What is computer vision?
+
+Computer vision is a branch of artificial intelligence that enables computers to understand and analyze images and videos.
+
+---
+
+## 12. What is the use of `cv2.rectangle()`?
+
+`cv2.rectangle()` is used to draw a rectangular bounding box around the detected face.
+
+---
+
+## 13. Why is Python used for this project?
+
+Python is simple, easy to understand, and provides powerful libraries such as OpenCV for AI and image processing applications.
+
+---
+
+## 14. What is face detection?
+
+Face detection is the process of locating human faces in an image or video.
+
+---
+
+## 15. What is the difference between face detection and face recognition?
+
+Face detection identifies the presence of a face, while face recognition identifies whose face it is.
+
+---
+
+## 16. What are the applications of face recognition?
+
+Applications include attendance systems, mobile unlocking, surveillance systems, biometric authentication, and security systems.
+
+---
+
+## 17. What happens if no face is detected?
+
+The program displays “Face Not Detected” and no rectangle is drawn.
+
+---
+
+## 18. Why do we resize the image?
+
+Resizing improves processing speed and ensures better visualization of the image.
+
+---
+
+## 19. What is machine learning in Haar Cascade?
+
+The classifier is trained using positive and negative images so that it can learn facial features and detect faces accurately.
+
+---
+
+## 20. What are the limitations of Haar Cascade?
+
+Haar Cascade may fail under poor lighting conditions, side face angles, blurred images, or occluded faces.

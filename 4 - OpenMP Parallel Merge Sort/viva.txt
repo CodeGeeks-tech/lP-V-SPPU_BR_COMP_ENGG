@@ -1,0 +1,121 @@
+# Viva Questions and Answers – Parallel Merge Sort using OpenMP
+
+---
+
+## 1. What is Merge Sort?
+
+Merge Sort is a Divide and Conquer sorting algorithm that divides an array into smaller subarrays, sorts them recursively, and merges them to produce a sorted array.
+
+---
+
+## 2. What is the time complexity of Merge Sort?
+
+The time complexity of Merge Sort in best, average, and worst cases is (O(n \log n)).
+
+---
+
+## 3. What is the space complexity of Merge Sort?
+
+The space complexity of Merge Sort is (O(n)) because additional temporary arrays are required during merging.
+
+---
+
+## 4. What is Divide and Conquer?
+
+Divide and Conquer is a technique where a problem is divided into smaller subproblems, solved independently, and combined to get the final solution.
+
+---
+
+## 5. Why is Merge Sort called a stable sorting algorithm?
+
+Merge Sort preserves the relative order of equal elements after sorting, so it is called stable.
+
+---
+
+## 6. What is OpenMP?
+
+OpenMP is an API for parallel programming in C, C++, and Fortran that supports multithreading on shared memory systems.
+
+---
+
+## 7. What is parallel programming?
+
+Parallel programming is the execution of multiple tasks simultaneously using multiple processors or threads.
+
+---
+
+## 8. What is multithreading?
+
+Multithreading is the process of running multiple threads concurrently within a program to improve performance.
+
+---
+
+## 9. What is the purpose of `#pragma omp parallel sections`?
+
+It divides the code into independent sections that can run simultaneously on different threads.
+
+---
+
+## 10. What is the use of `omp_get_wtime()`?
+
+`omp_get_wtime()` is used to measure execution time in OpenMP programs.
+
+---
+
+## 11. What is recursion?
+
+Recursion is a programming method where a function calls itself repeatedly until a base condition is met.
+
+---
+
+## 12. What is the base condition in Merge Sort?
+
+The base condition is when the array size becomes 1 or when `left >= right`.
+
+---
+
+## 13. Why is Parallel Merge Sort faster for large datasets?
+
+Because multiple threads sort different parts of the array simultaneously, reducing overall execution time.
+
+---
+
+## 14. Why may Parallel Merge Sort not perform well for small datasets?
+
+For small datasets, thread creation overhead may become greater than the benefit of parallel execution.
+
+---
+
+## 15. What is thread overhead?
+
+Thread overhead is the extra time required to create, manage, and synchronize threads.
+
+---
+
+## 16. What is the difference between sequential and parallel execution?
+
+Sequential execution performs tasks one after another, while parallel execution performs multiple tasks simultaneously.
+
+---
+
+## 17. What are the advantages of OpenMP?
+
+OpenMP is easy to use, supports shared memory systems, reduces programming complexity, and improves performance.
+
+---
+
+## 18. What are the disadvantages of Merge Sort?
+
+Merge Sort requires extra memory and recursive calls, which increase space usage.
+
+---
+
+## 19. What are the applications of Merge Sort?
+
+Merge Sort is used in database systems, big data processing, scientific computing, and external sorting.
+
+---
+
+## 20. How does Merge Sort work?
+
+Merge Sort recursively divides the array into halves, sorts each half separately, and merges them back in sorted order.

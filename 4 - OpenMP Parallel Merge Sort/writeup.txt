@@ -1,0 +1,137 @@
+# Experiment No. 4
+
+# Parallel Merge Sort using OpenMP
+
+---
+
+# Aim
+
+To implement Sequential and Parallel Merge Sort using OpenMP and compare the execution time of both algorithms.
+
+---
+
+# Theory
+
+Merge Sort is a Divide and Conquer sorting algorithm that divides the array into two halves, recursively sorts them, and finally merges the sorted halves. Its average and worst-case time complexity is (O(n \log n)).
+
+Sequential Merge Sort executes all operations one after another using a single processor. In Parallel Merge Sort, multiple threads execute different parts of the sorting process simultaneously, reducing execution time for large datasets.
+
+OpenMP (Open Multi-Processing) is an API that supports multi-platform shared memory multiprocessing programming in C/C++. It uses compiler directives such as `#pragma omp parallel sections` to create parallel execution regions.
+
+In this experiment, OpenMP is used to execute recursive Merge Sort calls in parallel and compare the performance with the sequential approach using execution time measurements.
+
+---
+
+# Objectives
+
+1. To understand the working of Merge Sort.
+2. To implement Sequential Merge Sort.
+3. To implement Parallel Merge Sort using OpenMP.
+4. To compare execution time of sequential and parallel algorithms.
+5. To study parallel programming concepts using OpenMP.
+
+---
+
+# Algorithm
+
+## Sequential Merge Sort Algorithm
+
+1. Start.
+2. Divide the array into two halves.
+3. Recursively sort the left half.
+4. Recursively sort the right half.
+5. Merge both sorted halves.
+6. Repeat until the entire array is sorted.
+7. Stop.
+
+---
+
+## Parallel Merge Sort Algorithm
+
+1. Start.
+2. Divide the array into two halves.
+3. Create parallel sections using OpenMP.
+4. Sort left half in one thread.
+5. Sort right half in another thread.
+6. Merge both sorted halves.
+7. Repeat recursively until array becomes sorted.
+8. Measure execution time.
+9. Stop.
+
+---
+
+# Flowchart
+
+```text
+                +------------------+
+                |      Start       |
+                +------------------+
+                          |
+                          v
+               +--------------------+
+               | Read Array Elements|
+               +--------------------+
+                          |
+                          v
+               +--------------------+
+               | Divide Array Into  |
+               |     Two Halves     |
+               +--------------------+
+                          |
+                          v
+               +--------------------+
+               | Sequential /       |
+               | Parallel Sorting   |
+               +--------------------+
+                          |
+                          v
+               +--------------------+
+               | Merge Sorted       |
+               | Subarrays          |
+               +--------------------+
+                          |
+                          v
+               +--------------------+
+               | Display Sorted     |
+               | Array & Time       |
+               +--------------------+
+                          |
+                          v
+                +------------------+
+                |       Stop       |
+                +------------------+
+```
+
+---
+
+# Advantages
+
+1. Faster execution for large datasets.
+2. Efficient use of multiple processors.
+3. Reduces overall computation time.
+4. OpenMP provides easy parallelization.
+
+---
+
+# Disadvantages
+
+1. Thread creation overhead for small datasets.
+2. Increased memory usage.
+3. Complexity in synchronization.
+4. Parallel execution may not always improve performance for small inputs.
+
+---
+
+# Applications
+
+1. Large-scale data processing.
+2. Database systems.
+3. Scientific computing.
+4. Parallel computing applications.
+5. Big data sorting operations.
+
+---
+
+# Conclusion
+
+Thus, Sequential and Parallel Merge Sort algorithms were successfully implemented using OpenMP. The execution times of both methods were compared, and it was observed that parallel processing can improve performance for large datasets by utilizing multiple threads simultaneously.

@@ -1,0 +1,201 @@
+# Practical No. 8
+
+# Linear Regression using Deep Neural Network
+
+---
+
+# Aim
+
+To implement Boston Housing Price Prediction using Linear Regression with Deep Neural Network and predict house prices using TensorFlow and Keras.
+
+---
+
+# Problem Statement
+
+Implement Boston housing price prediction problem by Linear Regression using Deep Neural Network. Use Boston House Price Prediction Dataset.
+
+---
+
+# Theory
+
+## Deep Neural Network (DNN)
+
+A Deep Neural Network is a machine learning model inspired by the human brain. It consists of multiple layers of neurons:
+
+* Input Layer
+* Hidden Layers
+* Output Layer
+
+Each neuron performs mathematical computations and passes the result to the next layer.
+
+In this practical:
+
+* Input features are housing parameters
+* Output is predicted house price
+
+The network learns patterns from training data using:
+
+* Forward propagation
+* Backpropagation
+* Gradient descent optimization
+
+---
+
+## Linear Regression
+
+Linear Regression is used to predict continuous numerical values.
+
+Here:
+
+* Input → House features
+* Output → House price
+
+Since house price is continuous, regression is used.
+
+---
+
+## Boston Housing Dataset
+
+The dataset contains information such as:
+
+* Crime rate
+* Number of rooms
+* Tax rate
+* Nitric oxide concentration
+* Student-teacher ratio
+* etc.
+
+Target variable:
+
+* MEDV → Median house price
+
+---
+
+## TensorFlow and Keras
+
+* TensorFlow is a deep learning framework.
+* Keras is a high-level API used to build neural networks easily.
+
+---
+
+# Software Requirements
+
+* Python
+* TensorFlow
+* Keras
+* Pandas
+* NumPy
+* Matplotlib
+* Scikit-learn
+* Jupyter Notebook
+
+---
+
+# Algorithm
+
+1. Start
+2. Import required libraries
+3. Load Boston Housing dataset
+4. Handle missing values
+5. Separate input features and target variable
+6. Split dataset into training and testing sets
+7. Normalize data using StandardScaler
+8. Create Deep Neural Network model
+9. Add input layer and hidden layers
+10. Compile model using Adam optimizer and MSE loss
+11. Train model using training data
+12. Predict house prices using test data
+13. Calculate MAE, MSE, RMSE, and R² score
+14. Display graphs and results
+15. Stop
+
+---
+
+# Flowchart
+
+```text
+           ┌──────────────┐
+           │    START     │
+           └──────┬───────┘
+                  │
+                  ▼
+      ┌─────────────────────┐
+      │ Import Libraries    │
+      └─────────┬───────────┘
+                │
+                ▼
+      ┌─────────────────────┐
+      │ Load Dataset        │
+      └─────────┬───────────┘
+                │
+                ▼
+      ┌─────────────────────┐
+      │ Preprocess Data     │
+      │ Fill Missing Values │
+      └─────────┬───────────┘
+                │
+                ▼
+      ┌─────────────────────┐
+      │ Split Dataset       │
+      └─────────┬───────────┘
+                │
+                ▼
+      ┌─────────────────────┐
+      │ Normalize Data      │
+      └─────────┬───────────┘
+                │
+                ▼
+      ┌─────────────────────┐
+      │ Build DNN Model     │
+      └─────────┬───────────┘
+                │
+                ▼
+      ┌─────────────────────┐
+      │ Train Model         │
+      └─────────┬───────────┘
+                │
+                ▼
+      ┌─────────────────────┐
+      │ Predict Output      │
+      └─────────┬───────────┘
+                │
+                ▼
+      ┌─────────────────────┐
+      │ Evaluate Model      │
+      └─────────┬───────────┘
+                │
+                ▼
+      ┌─────────────────────┐
+      │ Display Results     │
+      └─────────┬───────────┘
+                │
+                ▼
+           ┌──────────────┐
+           │     STOP     │
+           └──────────────┘
+```
+
+---
+
+# Advantages
+
+* High prediction accuracy
+* Handles complex relationships
+* Learns automatically from data
+* Efficient for large datasets
+
+---
+
+# Applications
+
+* House price prediction
+* Stock market prediction
+* Weather forecasting
+* Sales prediction
+* Real estate analysis
+
+---
+
+# Result
+
+Thus, Boston Housing Price Prediction using Deep Neural Network was implemented successfully and house prices were predicted using regression techniques.

@@ -1,0 +1,417 @@
+# Code Explanation – Parallel Merge Sort using OpenMP
+
+---
+
+# Header Files
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <iomanip>
+#include <omp.h>
+```
+
+* `iostream` → Used for input and output operations.
+* `vector` → Used to store dynamic arrays.
+* `iomanip` → Used for formatting output precision.
+* `omp.h` → OpenMP library used for parallel programming and timing functions.
+
+---
+
+# Namespace
+
+```cpp
+using namespace std;
+```
+
+This allows use of standard C++ functions like `cout`, `cin`, and `vector` without writing `std::`.
+
+---
+
+# Merge Function
+
+```cpp
+void merge(vector<int>& arr, int left, int mid, int right)
+```
+
+This function combines two sorted subarrays into one sorted array.
+
+### Parameters:
+
+* `arr` → Original array
+* `left` → Starting index
+* `mid` → Middle index
+* `right` → Ending index
+
+---
+
+## Step 1: Find Sizes of Subarrays
+
+```cpp
+int n1 = mid - left + 1;
+int n2 = right - mid;
+```
+
+* `n1` stores size of left subarray.
+* `n2` stores size of right subarray.
+
+---
+
+## Step 2: Create Temporary Arrays
+
+```cpp
+vector<int> L(n1), R(n2);
+```
+
+Temporary arrays are created to store left and right halves.
+
+---
+
+## Step 3: Copy Elements
+
+```cpp
+for (int i = 0; i < n1; i++)
+    L[i] = arr[left + i];
+
+for (int j = 0; j < n2; j++)
+    R[j] = arr[mid + 1 + j];
+```
+
+Elements from original array are copied into temporary arrays.
+
+---
+
+## Step 4: Merge Arrays
+
+```cpp
+while (i < n1 && j < n2)
+```
+
+Compare elements from both arrays and place smaller element into original array.
+
+```cpp
+if (L[i] <= R[j])
+```
+
+If left element is smaller:
+
+```cpp
+arr[k] = L[i];
+```
+
+Else:
+
+```cpp
+arr[k] = R[j];
+```
+
+---
+
+## Step 5: Copy Remaining Elements
+
+```cpp
+while (i < n1)
+```
+
+Copies remaining left-side elements.
+
+```cpp
+while (j < n2)
+```
+
+Copies remaining right-side elements.
+
+---
+
+# Sequential Merge Sort Function
+
+```cpp
+void sequentialMergeSort(vector<int>& arr, int left, int right)
+```
+
+This performs normal Merge Sort sequentially using recursion.
+
+---
+
+## Base Condition
+
+```cpp
+if (left < right)
+```
+
+Sorting continues only if more than one element exists.
+
+---
+
+## Find Middle Index
+
+```cpp
+int mid = (left + right) / 2;
+```
+
+Array is divided into two halves.
+
+---
+
+## Recursive Calls
+
+```cpp
+sequentialMergeSort(arr, left, mid);
+```
+
+Sort left half.
+
+```cpp
+sequentialMergeSort(arr, mid + 1, right);
+```
+
+Sort right half.
+
+---
+
+## Merge Sorted Halves
+
+```cpp
+merge(arr, left, mid, right);
+```
+
+Both halves are merged into one sorted array.
+
+---
+
+# Parallel Merge Sort Function
+
+```cpp
+void parallelMergeSort(vector<int>& arr, int left, int right)
+```
+
+This function performs Merge Sort using OpenMP parallelism.
+
+---
+
+## Parallel Sections
+
+```cpp
+#pragma omp parallel sections
+```
+
+Creates parallel execution sections.
+
+---
+
+## First Section
+
+```cpp
+#pragma omp section
+{
+    parallelMergeSort(arr, left, mid);
+}
+```
+
+One thread sorts left half.
+
+---
+
+## Second Section
+
+```cpp
+#pragma omp section
+{
+    parallelMergeSort(arr, mid + 1, right);
+}
+```
+
+Another thread sorts right half simultaneously.
+
+---
+
+## Merge Step
+
+```cpp
+merge(arr, left, mid, right);
+```
+
+After both threads complete execution, sorted halves are merged.
+
+---
+
+# Print Array Function
+
+```cpp
+void printArray(vector<int>& arr)
+```
+
+This function prints all array elements.
+
+```cpp
+for (int i = 0; i < arr.size(); i++)
+```
+
+Traverses the array.
+
+```cpp
+cout << arr[i] << " ";
+```
+
+Prints each element.
+
+---
+
+# Main Function
+
+```cpp
+int main()
+```
+
+Program execution starts here.
+
+---
+
+# Input Array Size
+
+```cpp
+int n;
+cout << "Enter number of elements: ";
+cin >> n;
+```
+
+User enters size of array.
+
+---
+
+# Create Arrays
+
+```cpp
+vector<int> arr(n), arr2(n);
+```
+
+* `arr` → Sequential sorting
+* `arr2` → Parallel sorting
+
+---
+
+# Input Elements
+
+```cpp
+for (int i = 0; i < n; i++)
+```
+
+Reads array elements.
+
+```cpp
+arr2[i] = arr[i];
+```
+
+Copies same elements into second array.
+
+---
+
+# Sequential Timing
+
+```cpp
+double start1 = omp_get_wtime();
+```
+
+Stores start time.
+
+```cpp
+sequentialMergeSort(arr, 0, n - 1);
+```
+
+Runs sequential merge sort.
+
+```cpp
+double end1 = omp_get_wtime();
+```
+
+Stores end time.
+
+---
+
+# Parallel Timing
+
+```cpp
+double start2 = omp_get_wtime();
+```
+
+Stores start time.
+
+```cpp
+parallelMergeSort(arr2, 0, n - 1);
+```
+
+Runs parallel merge sort.
+
+```cpp
+double end2 = omp_get_wtime();
+```
+
+Stores end time.
+
+---
+
+# Output Precision
+
+```cpp
+cout << fixed << setprecision(10);
+```
+
+Displays execution time with 10 decimal places.
+
+---
+
+# Display Sequential Output
+
+```cpp
+cout << "\nSequential Merge Sort:\n";
+printArray(arr);
+```
+
+Prints sorted array.
+
+```cpp
+cout << "Sequential Execution Time: "
+     << end1 - start1 << " seconds\n";
+```
+
+Displays sequential execution time.
+
+---
+
+# Display Parallel Output
+
+```cpp
+cout << "\nParallel Merge Sort:\n";
+printArray(arr2);
+```
+
+Prints sorted array.
+
+```cpp
+cout << "Parallel Execution Time: "
+     << end2 - start2 << " seconds\n";
+```
+
+Displays parallel execution time.
+
+---
+
+# Return Statement
+
+```cpp
+return 0;
+```
+
+Indicates successful execution of program.
+
+---
+
+# Overall Working of Program
+
+1. User enters array elements.
+2. Program creates two copies of array.
+3. First array is sorted using Sequential Merge Sort.
+4. Second array is sorted using Parallel Merge Sort with OpenMP.
+5. Execution time of both methods is measured.
+6. Sorted arrays and execution times are displayed.
+7. Performance comparison is observed.

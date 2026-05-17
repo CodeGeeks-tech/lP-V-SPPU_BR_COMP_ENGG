@@ -1,0 +1,235 @@
+# Code Explanation
+
+## CUDA Program for Addition of Two Large Vectors
+
+---
+
+## 1. Importing Required Libraries
+
+```python
+from numba import cuda
+import numpy as np
+import math
+```
+
+### Explanation:
+
+* `numba.cuda` is used for CUDA GPU programming in Python.
+* `numpy` is used for creating and handling arrays.
+* `math` is used for mathematical operations like calculating blocks.
+
+---
+
+## 2. Defining CUDA Kernel Function
+
+```python
+@cuda.jit
+def vector_add(a, b, c):
+```
+
+### Explanation:
+
+* `@cuda.jit` converts the Python function into a CUDA kernel.
+* This kernel runs on the GPU.
+* `a` and `b` are input vectors.
+* `c` stores the resultant vector.
+
+---
+
+## 3. Calculating Thread Index
+
+```python
+idx = cuda.grid(1)
+```
+
+### Explanation:
+
+* `cuda.grid(1)` returns the global thread index.
+* Each thread gets a unique index value.
+* This index determines which vector element the thread will process.
+
+---
+
+## 4. Boundary Condition Check
+
+```python
+if idx < a.size:
+```
+
+### Explanation:
+
+* Ensures threads do not access memory outside the vector size.
+* Prevents runtime errors and invalid memory access.
+
+---
+
+## 5. Performing Vector Addition
+
+```python
+c[idx] = a[idx] + b[idx]
+```
+
+### Explanation:
+
+* Each thread adds one element of vector `a` and vector `b`.
+* Result is stored in vector `c`.
+* Since many threads run simultaneously, vector addition occurs in parallel.
+
+---
+
+## 6. Taking Input Size
+
+```python
+n = int(input("Enter size of vectors: "))
+```
+
+### Explanation:
+
+* User enters the size of vectors.
+* This determines how many elements will be processed.
+
+---
+
+## 7. Taking Vector Inputs
+
+```python
+A = list(map(float, input().split()))
+B = list(map(float, input().split()))
+```
+
+### Explanation:
+
+* User inputs vector elements separated by spaces.
+* `map(float, ...)` converts input strings into floating-point numbers.
+* Lists are created for vectors A and B.
+
+---
+
+## 8. Converting into NumPy Arrays
+
+```python
+a = np.array(A, dtype=np.float32)
+b = np.array(B, dtype=np.float32)
+```
+
+### Explanation:
+
+* Converts Python lists into NumPy arrays.
+* `float32` datatype is used for efficient GPU computation.
+* CUDA works efficiently with NumPy arrays.
+
+---
+
+## 9. Creating Output Vector
+
+```python
+c = np.zeros(n, dtype=np.float32)
+```
+
+### Explanation:
+
+* Creates an output vector initialized with zeros.
+* Stores final addition results.
+
+---
+
+## 10. Defining Threads per Block
+
+```python
+threads_per_block = 256
+```
+
+### Explanation:
+
+* Defines number of CUDA threads inside one block.
+* 256 is commonly used for efficient GPU execution.
+
+---
+
+## 11. Calculating Number of Blocks
+
+```python
+blocks_per_grid = math.ceil(n / threads_per_block)
+```
+
+### Explanation:
+
+* Calculates total blocks needed to process all vector elements.
+* `math.ceil()` ensures enough blocks are allocated.
+
+---
+
+## 12. Launching CUDA Kernel
+
+```python
+vector_add[blocks_per_grid, threads_per_block](a, b, c)
+```
+
+### Explanation:
+
+* Launches the CUDA kernel on GPU.
+* CUDA automatically creates threads and blocks.
+* Threads execute vector addition in parallel.
+
+Syntax:
+
+```python
+kernel[blocks, threads]()
+```
+
+---
+
+## 13. Synchronizing GPU Execution
+
+```python
+cuda.synchronize()
+```
+
+### Explanation:
+
+* Waits until all GPU threads complete execution.
+* Ensures correct output before displaying results.
+
+---
+
+## 14. Displaying Result
+
+```python
+for i in range(n):
+    print(f"{a[i]} + {b[i]} = {c[i]}")
+```
+
+### Explanation:
+
+* Displays corresponding vector addition results.
+* Shows input and output values clearly.
+
+---
+
+# Overall Working of Program
+
+1. User enters two vectors.
+2. Data is transferred to GPU.
+3. CUDA creates multiple threads.
+4. Each thread adds one vector element.
+5. GPU executes all additions simultaneously.
+6. Resultant vector is displayed.
+
+---
+
+# Key CUDA Concepts Used
+
+| Concept             | Purpose                  |
+| ------------------- | ------------------------ |
+| CUDA Kernel         | Function executed on GPU |
+| Thread              | Performs one computation |
+| Block               | Group of threads         |
+| Grid                | Collection of blocks     |
+| Parallel Processing | Simultaneous execution   |
+| Synchronization     | Waits for GPU completion |
+
+---
+
+# Conclusion
+
+The program successfully performs vector addition using CUDA parallel processing. GPU threads execute vector operations simultaneously, improving computational efficiency and demonstrating the advantages of parallel computing using CUDA.

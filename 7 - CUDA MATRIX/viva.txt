@@ -1,0 +1,126 @@
+# Viva Questions and Answers
+
+# CUDA Matrix Multiplication Practical
+
+---
+
+## 1. What is CUDA?
+
+CUDA (Compute Unified Device Architecture) is a parallel computing platform developed by NVIDIA that allows programmers to use GPU power for general-purpose computing.
+
+---
+
+## 2. What is the main advantage of CUDA?
+
+CUDA provides parallel execution using thousands of GPU cores, which significantly improves computation speed for large data processing tasks.
+
+---
+
+## 3. What is a GPU?
+
+GPU (Graphics Processing Unit) is a processor designed for parallel processing and handling multiple computations simultaneously.
+
+---
+
+## 4. What is matrix multiplication?
+
+Matrix multiplication is a mathematical operation where rows of the first matrix are multiplied with columns of the second matrix to produce a resultant matrix.
+
+---
+
+## 5. Why is matrix multiplication suitable for parallel processing?
+
+Each element of the resultant matrix can be calculated independently, making it ideal for parallel execution using GPU threads.
+
+---
+
+## 6. What is a CUDA kernel?
+
+A CUDA kernel is a special function executed on the GPU by many parallel threads.
+
+---
+
+## 7. What does `@cuda.jit` mean?
+
+`@cuda.jit` is a Numba decorator used to compile a Python function into a CUDA kernel for GPU execution.
+
+---
+
+## 8. What is the purpose of `cuda.grid(2)`?
+
+`cuda.grid(2)` provides two-dimensional thread indices (row and column) used for matrix operations.
+
+---
+
+## 9. What are threads in CUDA?
+
+Threads are the smallest execution units in CUDA that perform individual computations.
+
+---
+
+## 10. What is a block in CUDA?
+
+A block is a group of threads that execute together and can share resources.
+
+---
+
+## 11. What is a grid in CUDA?
+
+A grid is a collection of blocks used to organize parallel execution on the GPU.
+
+---
+
+## 12. Why are NumPy arrays used?
+
+NumPy arrays provide efficient storage and numerical computation support compatible with CUDA operations.
+
+---
+
+## 13. What is the role of `cuda.synchronize()`?
+
+`cuda.synchronize()` ensures all GPU operations are completed before moving to the next instruction.
+
+---
+
+## 14. What happens if synchronization is not used?
+
+The program may print incomplete or incorrect results because GPU execution may still be running.
+
+---
+
+## 15. What is parallel processing?
+
+Parallel processing is the execution of multiple tasks simultaneously to reduce execution time.
+
+---
+
+## 16. Why is GPU faster than CPU for matrix multiplication?
+
+GPU contains thousands of smaller cores capable of performing many computations simultaneously, unlike CPU which has fewer cores.
+
+---
+
+## 17. What is the use of threads per block?
+
+Threads per block determine how many threads execute together inside one CUDA block.
+
+---
+
+## 18. What is the function of blocks per grid?
+
+Blocks per grid determine how many blocks are needed to cover all data elements during execution.
+
+---
+
+## 19. Which libraries are used in this practical?
+
+The libraries used are:
+
+* Numba
+* NumPy
+
+---
+
+## 20. What is the final output of this practical?
+
+The final output is the resultant matrix obtained after performing parallel matrix multiplication using CUDA on GPU.

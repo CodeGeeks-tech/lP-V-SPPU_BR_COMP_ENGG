@@ -1,0 +1,416 @@
+# Code Explanation
+
+---
+
+# Header Files
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+#include <limits.h>
+```
+
+### Explanation
+
+* `iostream` → Used for input and output operations.
+* `vector` → Used to store dynamic array elements.
+* `omp.h` → Required for OpenMP parallel programming.
+* `limits.h` → Provides `INT_MAX` and `INT_MIN`.
+
+---
+
+# Namespace
+
+```cpp
+using namespace std;
+```
+
+### Explanation
+
+This allows us to use standard C++ objects like `cout`, `cin`, and `vector` without writing `std::`.
+
+---
+
+# Min Reduction Function
+
+```cpp
+void Min_Reduction(vector<int>& arr)
+```
+
+### Explanation
+
+This function finds the minimum element from the array using OpenMP parallel reduction.
+
+---
+
+## Variable Initialization
+
+```cpp
+int min_value = INT_MAX;
+```
+
+### Explanation
+
+`INT_MAX` initializes the variable with the largest possible integer value so that any array element can become smaller than it.
+
+---
+
+## Parallel Reduction
+
+```cpp
+#pragma omp parallel for reduction(min:min_value)
+```
+
+### Explanation
+
+* `parallel for` divides loop iterations among multiple threads.
+* `reduction(min:min_value)` performs minimum reduction safely in parallel.
+* Each thread keeps a local copy of `min_value`.
+* OpenMP combines all local minimum values at the end.
+
+---
+
+## Loop for Minimum
+
+```cpp
+for (int i = 0; i < arr.size(); i++)
+{
+    if (arr[i] < min_value)
+    {
+        min_value = arr[i];
+    }
+}
+```
+
+### Explanation
+
+Each thread checks elements assigned to it and updates its local minimum value.
+
+---
+
+## Display Minimum
+
+```cpp
+cout << "\nMinimum Value = " << min_value << endl;
+```
+
+### Explanation
+
+Prints the final minimum value after reduction.
+
+---
+
+# Max Reduction Function
+
+```cpp
+void Max_Reduction(vector<int>& arr)
+```
+
+### Explanation
+
+This function finds the maximum element using parallel reduction.
+
+---
+
+## Initialization
+
+```cpp
+int max_value = INT_MIN;
+```
+
+### Explanation
+
+`INT_MIN` initializes the variable with the smallest possible integer value.
+
+---
+
+## Parallel Reduction
+
+```cpp
+#pragma omp parallel for reduction(max:max_value)
+```
+
+### Explanation
+
+Performs maximum reduction using multiple threads safely.
+
+---
+
+## Loop for Maximum
+
+```cpp
+for (int i = 0; i < arr.size(); i++)
+{
+    if (arr[i] > max_value)
+    {
+        max_value = arr[i];
+    }
+}
+```
+
+### Explanation
+
+Each thread compares elements and stores the local maximum.
+
+---
+
+## Display Maximum
+
+```cpp
+cout << "Maximum Value = " << max_value << endl;
+```
+
+### Explanation
+
+Displays the final maximum value.
+
+---
+
+# Sum Reduction Function
+
+```cpp
+void Sum_Reduction(vector<int>& arr)
+```
+
+### Explanation
+
+This function calculates the sum of array elements using parallel reduction.
+
+---
+
+## Sum Initialization
+
+```cpp
+int sum = 0;
+```
+
+### Explanation
+
+Initializes sum variable to zero.
+
+---
+
+## Parallel Sum Reduction
+
+```cpp
+#pragma omp parallel for reduction(+:sum)
+```
+
+### Explanation
+
+* `+` operator performs addition reduction.
+* Each thread calculates partial sum.
+* OpenMP combines all partial sums automatically.
+
+---
+
+## Sum Loop
+
+```cpp
+for (int i = 0; i < arr.size(); i++)
+{
+    sum += arr[i];
+}
+```
+
+### Explanation
+
+Each thread adds its assigned elements.
+
+---
+
+## Display Sum
+
+```cpp
+cout << "Sum = " << sum << endl;
+```
+
+### Explanation
+
+Prints total sum of all elements.
+
+---
+
+# Average Reduction Function
+
+```cpp
+void Average_Reduction(vector<int>& arr)
+```
+
+### Explanation
+
+This function calculates average using parallel sum reduction.
+
+---
+
+## Sum Calculation
+
+```cpp
+int sum = 0;
+
+#pragma omp parallel for reduction(+:sum)
+for (int i = 0; i < arr.size(); i++)
+{
+    sum += arr[i];
+}
+```
+
+### Explanation
+
+Parallel reduction is used again to calculate total sum.
+
+---
+
+## Average Formula
+
+```cpp
+double average = (double)sum / arr.size();
+```
+
+### Explanation
+
+Average is calculated by dividing total sum by total number of elements.
+
+Typecasting to `double` ensures decimal output.
+
+---
+
+## Display Average
+
+```cpp
+cout << "Average = " << average << endl;
+```
+
+### Explanation
+
+Prints the average value.
+
+---
+
+# Main Function
+
+```cpp
+int main()
+```
+
+### Explanation
+
+Execution of the program starts from the `main()` function.
+
+---
+
+# Input Size
+
+```cpp
+int n;
+
+cout << "Enter number of elements: ";
+cin >> n;
+```
+
+### Explanation
+
+Takes number of elements from the user.
+
+---
+
+# Vector Declaration
+
+```cpp
+vector<int> arr(n);
+```
+
+### Explanation
+
+Creates a vector of size `n` to store array elements.
+
+---
+
+# Input Elements
+
+```cpp
+cout << "Enter elements:\n";
+
+for (int i = 0; i < n; i++)
+{
+    cin >> arr[i];
+}
+```
+
+### Explanation
+
+Reads all array elements from the user.
+
+---
+
+# Function Calls
+
+```cpp
+Min_Reduction(arr);
+Max_Reduction(arr);
+Sum_Reduction(arr);
+Average_Reduction(arr);
+```
+
+### Explanation
+
+Calls all reduction functions one by one.
+
+---
+
+# Return Statement
+
+```cpp
+return 0;
+```
+
+### Explanation
+
+Indicates successful execution of the program.
+
+---
+
+# Overall Working of Program
+
+1. User enters array elements.
+2. OpenMP creates multiple threads.
+3. Threads perform:
+
+   * Minimum reduction
+   * Maximum reduction
+   * Sum reduction
+4. Average is calculated using sum.
+5. Final results are displayed.
+
+---
+
+# Important OpenMP Concept Used
+
+```cpp
+#pragma omp parallel for reduction(...)
+```
+
+### Explanation
+
+This directive:
+
+* Splits loop work among threads
+* Creates local copies of variables
+* Combines results safely
+* Avoids race conditions
+
+---
+
+# Output Example
+
+```text
+Enter number of elements: 6
+Enter elements:
+10 25 5 40 15 20
+
+Minimum Value = 5
+Maximum Value = 40
+Sum = 115
+Average = 19.1667
+```

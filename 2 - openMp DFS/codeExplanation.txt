@@ -1,0 +1,441 @@
+# Code Explanation – Parallel DFS using OpenMP
+
+---
+
+# Header Files
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <stack>
+#include <map>
+#include <string>
+#include <omp.h>
+```
+
+### Explanation
+
+* `iostream` → Used for input and output operations.
+* `vector` → Used to store adjacency lists dynamically.
+* `stack` → Used for iterative DFS traversal.
+* `map` → Stores graph vertices and visited status.
+* `string` → Allows string-type vertex names.
+* `omp.h` → Required for OpenMP parallel programming.
+
+---
+
+# Namespace
+
+```cpp
+using namespace std;
+```
+
+### Explanation
+
+Allows use of standard C++ objects like `cout`, `cin`, `vector` without writing `std::`.
+
+---
+
+# Graph Class
+
+```cpp
+class Graph {
+```
+
+### Explanation
+
+A class named `Graph` is created to represent the graph and its operations.
+
+---
+
+# Data Members
+
+```cpp
+int V;
+map<string, vector<string> > adj;
+```
+
+### Explanation
+
+* `V` stores number of vertices.
+* `adj` is the adjacency list.
+* Key → vertex name
+* Value → list of neighboring vertices
+
+Example:
+
+```txt id="e5m5kh"
+A → B, C
+B → A, D
+```
+
+---
+
+# Constructor
+
+```cpp
+Graph(int V) {
+    this->V = V;
+}
+```
+
+### Explanation
+
+Constructor initializes number of vertices.
+
+`this->V` refers to class member variable.
+
+---
+
+# addEdge Function
+
+```cpp
+void addEdge(string u, string v) {
+    adj[u].push_back(v);
+    adj[v].push_back(u);
+}
+```
+
+### Explanation
+
+Adds an edge between two vertices.
+
+Since graph is undirected:
+
+* `u → v`
+* `v → u`
+
+Both connections are stored.
+
+---
+
+# parallelDFS Function
+
+```cpp
+void parallelDFS(string start) {
+```
+
+### Explanation
+
+Function performs DFS traversal starting from given vertex.
+
+---
+
+# Visited Map
+
+```cpp
+map<string, bool> visited;
+```
+
+### Explanation
+
+Stores whether a node is visited or not.
+
+Prevents revisiting nodes.
+
+---
+
+# Stack Creation
+
+```cpp
+stack<string> st;
+```
+
+### Explanation
+
+Stack is used for iterative DFS traversal.
+
+DFS follows LIFO (Last In First Out).
+
+---
+
+# Push Starting Vertex
+
+```cpp
+st.push(start);
+```
+
+### Explanation
+
+Starting vertex is inserted into stack.
+
+---
+
+# Display Message
+
+```cpp
+cout << "\nParallel DFS Traversal: ";
+```
+
+### Explanation
+
+Prints traversal heading.
+
+---
+
+# DFS Loop
+
+```cpp
+while (!st.empty()) {
+```
+
+### Explanation
+
+Loop continues until stack becomes empty.
+
+---
+
+# Get Top Element
+
+```cpp
+string node = st.top();
+st.pop();
+```
+
+### Explanation
+
+* `top()` returns top element.
+* `pop()` removes it from stack.
+
+---
+
+# Check Visited
+
+```cpp
+if (!visited[node]) {
+```
+
+### Explanation
+
+Checks whether node is already visited.
+
+If not visited:
+
+* Process node
+* Visit neighbors
+
+---
+
+# Mark Node Visited
+
+```cpp
+visited[node] = true;
+```
+
+### Explanation
+
+Marks current node as visited.
+
+---
+
+# Print Node
+
+```cpp
+cout << node << " ";
+```
+
+### Explanation
+
+Displays current vertex in traversal.
+
+---
+
+# OpenMP Parallel Region
+
+```cpp
+#pragma omp parallel for
+```
+
+### Explanation
+
+This directive creates multiple threads.
+
+Each thread processes different neighbors simultaneously.
+
+This introduces parallelism in DFS traversal.
+
+---
+
+# Neighbor Traversal
+
+```cpp
+for (int i = 0; i < adj[node].size(); i++) {
+```
+
+### Explanation
+
+Traverses all neighboring vertices of current node.
+
+---
+
+# Get Neighbor
+
+```cpp
+string neighbor = adj[node][i];
+```
+
+### Explanation
+
+Stores current adjacent vertex.
+
+---
+
+# Critical Section
+
+```cpp
+#pragma omp critical
+```
+
+### Explanation
+
+Only one thread can execute this block at a time.
+
+Used to protect shared stack access.
+
+Avoids race conditions.
+
+---
+
+# Push Unvisited Neighbor
+
+```cpp
+if (!visited[neighbor]) {
+    st.push(neighbor);
+}
+```
+
+### Explanation
+
+If neighbor is not visited:
+
+* Push it into stack
+* It will be processed later
+
+---
+
+# End of DFS
+
+```cpp
+cout << endl;
+```
+
+### Explanation
+
+Moves cursor to next line after traversal completes.
+
+---
+
+# Main Function
+
+```cpp
+int main()
+```
+
+### Explanation
+
+Execution starts from main function.
+
+---
+
+# Input Number of Vertices and Edges
+
+```cpp
+int V, E;
+cin >> V;
+cin >> E;
+```
+
+### Explanation
+
+Takes graph size as input.
+
+---
+
+# Create Graph Object
+
+```cpp
+Graph g(V);
+```
+
+### Explanation
+
+Creates graph object with `V` vertices.
+
+---
+
+# Input Edges
+
+```cpp
+for (int i = 0; i < E; i++) {
+    string u, v;
+    cin >> u >> v;
+    g.addEdge(u, v);
+}
+```
+
+### Explanation
+
+Inputs all graph edges and stores them.
+
+---
+
+# Input Starting Vertex
+
+```cpp
+string start;
+cin >> start;
+```
+
+### Explanation
+
+Takes source vertex for DFS traversal.
+
+---
+
+# Function Call
+
+```cpp
+g.parallelDFS(start);
+```
+
+### Explanation
+
+Calls DFS traversal function.
+
+---
+
+# Return Statement
+
+```cpp
+return 0;
+```
+
+### Explanation
+
+Indicates successful program execution.
+
+---
+
+# Overall Working of Program
+
+1. User enters graph vertices and edges.
+2. Graph is stored using adjacency list.
+3. DFS traversal starts from source vertex.
+4. Stack stores nodes for traversal.
+5. OpenMP processes neighbors in parallel.
+6. Critical section protects shared stack.
+7. All reachable vertices are printed.
+
+---
+
+# Key Concepts Used
+
+* Graph
+* DFS Traversal
+* Stack
+* Adjacency List
+* OpenMP
+* Parallel Programming
+* Critical Section
+* Multithreading
+* Race Condition Prevention

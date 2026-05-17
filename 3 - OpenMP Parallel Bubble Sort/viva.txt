@@ -1,0 +1,140 @@
+# Viva Questions and Answers
+
+## Parallel Bubble Sort using OpenMP
+
+---
+
+## 1. What is Bubble Sort?
+
+Bubble Sort is a comparison-based sorting algorithm in which adjacent elements are repeatedly compared and swapped if they are in the wrong order until the array becomes sorted.
+
+---
+
+## 2. What is the time complexity of Bubble Sort?
+
+* Best Case: O(n)
+* Average Case: O(n²)
+* Worst Case: O(n²)
+
+---
+
+## 3. Why is Bubble Sort called Bubble Sort?
+
+It is called Bubble Sort because the largest elements “bubble up” to the end of the array after every iteration.
+
+---
+
+## 4. What is Parallel Bubble Sort?
+
+Parallel Bubble Sort is a parallel implementation of Bubble Sort where multiple comparisons and swaps are performed simultaneously using multiple threads.
+
+---
+
+## 5. Why is traditional Bubble Sort difficult to parallelize?
+
+Traditional Bubble Sort has data dependencies because each swap affects the next comparison, making direct parallel execution difficult.
+
+---
+
+## 6. What technique is used to parallelize Bubble Sort?
+
+Odd-Even Transposition Sort is used to parallelize Bubble Sort.
+
+---
+
+## 7. What is Odd-Even Transposition Sort?
+
+It is a parallel sorting technique where sorting is performed in two phases:
+
+* Even phase
+* Odd phase
+
+Independent adjacent pairs are compared simultaneously.
+
+---
+
+## 8. What is OpenMP?
+
+OpenMP is an API for parallel programming in C, C++, and Fortran that supports multithreading using compiler directives.
+
+---
+
+## 9. What is the purpose of `#pragma omp parallel for`?
+
+It divides loop iterations among multiple threads for parallel execution.
+
+---
+
+## 10. What is multithreading?
+
+Multithreading is the execution of multiple threads simultaneously within a process to improve performance.
+
+---
+
+## 11. What is a thread?
+
+A thread is the smallest unit of execution within a process.
+
+---
+
+## 12. What is parallel computing?
+
+Parallel computing is a technique where multiple computations are executed simultaneously using multiple processors or cores.
+
+---
+
+## 13. What is `omp_get_wtime()`?
+
+`omp_get_wtime()` is an OpenMP function used to measure wall-clock execution time.
+
+---
+
+## 14. Why is parallel execution sometimes slower than sequential execution?
+
+For small datasets, thread creation and synchronization overhead may be greater than the actual computation time.
+
+---
+
+## 15. What are the advantages of parallel computing?
+
+* Faster execution
+* Better CPU utilization
+* Improved performance for large datasets
+* Reduced computation time
+
+---
+
+## 16. What are the disadvantages of parallel computing?
+
+* Synchronization overhead
+* Complex debugging
+* Increased memory usage
+* Thread management overhead
+
+---
+
+## 17. What is synchronization?
+
+Synchronization is the coordination between threads to ensure correct execution and avoid data conflicts.
+
+---
+
+## 18. Which header file is required for OpenMP?
+
+```cpp id="5w7k9g"
+#include <omp.h>
+```
+
+---
+
+## 19. Which compiler option is used to enable OpenMP?
+
+```bash id="cxgt0z"
+-fopenmp
+```
+
+---
+
+## 20. What is the difference between sequential and parallel algorithms?
+
+Sequential algorithms execute instructions one after another using a single thread, whereas parallel algorithms execute multiple instructions simultaneously using multiple threads or processors.

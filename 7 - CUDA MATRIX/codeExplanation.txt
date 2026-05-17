@@ -1,0 +1,299 @@
+# Code Explanation
+
+# CUDA Matrix Multiplication Program
+
+---
+
+## 1. Installing Required Library
+
+```python
+!pip install numba
+```
+
+This command installs the **Numba** library. Numba provides CUDA support in Python and allows execution of GPU-based parallel programs.
+
+---
+
+## 2. Importing Libraries
+
+```python
+from numba import cuda
+import numpy as np
+```
+
+* `cuda` is imported from Numba for GPU programming.
+* `numpy` is imported for matrix and array operations.
+
+---
+
+## 3. CUDA Kernel Function
+
+```python
+@cuda.jit
+def matrix_mul(A, B, C):
+```
+
+* `@cuda.jit` converts the function into a CUDA kernel.
+* This function executes on the GPU.
+* `A` and `B` are input matrices.
+* `C` is the output matrix.
+
+---
+
+## 4. Getting Thread Indices
+
+```python
+row, col = cuda.grid(2)
+```
+
+* `cuda.grid(2)` generates two-dimensional thread indices.
+* `row` represents row number.
+* `col` represents column number.
+* Each GPU thread calculates one element of matrix `C`.
+
+---
+
+## 5. Boundary Checking
+
+```python
+if row < C.shape[0] and col < C.shape[1]:
+```
+
+This condition prevents threads from accessing invalid memory locations outside the matrix dimensions.
+
+---
+
+## 6. Temporary Variable
+
+```python
+temp = 0
+```
+
+A temporary variable is created to store intermediate multiplication and addition results for one matrix element.
+
+---
+
+## 7. Matrix Multiplication Logic
+
+```python
+for k in range(A.shape[1]):
+    temp += A[row][k] * B[k][col]
+```
+
+This loop performs matrix multiplication:
+
+* Elements of a row from matrix `A`
+* are multiplied with elements of a column from matrix `B`
+* and added together.
+
+Formula used:
+
+[
+C[i][j] = \sum A[i][k] \times B[k][j]
+]
+
+---
+
+## 8. Storing Result
+
+```python
+C[row][col] = temp
+```
+
+The computed value is stored in the resultant matrix `C`.
+
+---
+
+# Input Section
+
+---
+
+## 9. Reading Matrix Dimensions
+
+```python
+rows = int(input("Enter number of rows: "))
+cols = int(input("Enter number of columns: "))
+```
+
+The user enters:
+
+* Number of rows
+* Number of columns
+
+for the matrices.
+
+---
+
+## 10. Reading Matrix A
+
+```python
+A_list = []
+
+for i in range(rows):
+    row = list(map(int, input().split()))
+    A_list.append(row)
+```
+
+* User enters elements row-wise.
+* Values are stored in list `A_list`.
+
+---
+
+## 11. Reading Matrix B
+
+```python
+B_list = []
+
+for i in range(rows):
+    row = list(map(int, input().split()))
+    B_list.append(row)
+```
+
+Similarly, matrix `B` elements are accepted from the user.
+
+---
+
+# NumPy Conversion
+
+---
+
+## 12. Converting Lists to Arrays
+
+```python
+A = np.array(A_list, dtype=np.int32)
+B = np.array(B_list, dtype=np.int32)
+```
+
+Lists are converted into NumPy arrays because CUDA works efficiently with NumPy arrays.
+
+---
+
+# Output Matrix Creation
+
+---
+
+## 13. Creating Result Matrix
+
+```python
+C = np.zeros((rows, cols), dtype=np.int32)
+```
+
+An output matrix `C` is created and initialized with zeros.
+
+---
+
+# CUDA Configuration
+
+---
+
+## 14. Threads Per Block
+
+```python
+threadsperblock = (16, 16)
+```
+
+* Each block contains:
+
+  * 16 threads in x-direction
+  * 16 threads in y-direction
+* Total threads per block = 256
+
+---
+
+## 15. Blocks Per Grid
+
+```python
+blockspergrid_x = (C.shape[0] + threadsperblock[0] - 1) // threadsperblock[0]
+
+blockspergrid_y = (C.shape[1] + threadsperblock[1] - 1) // threadsperblock[1]
+```
+
+This calculates the number of blocks required to cover the entire matrix.
+
+---
+
+## 16. Grid Formation
+
+```python
+blockspergrid = (blockspergrid_x, blockspergrid_y)
+```
+
+The complete CUDA grid is created using x and y dimensions.
+
+---
+
+# Kernel Launch
+
+---
+
+## 17. Launching CUDA Kernel
+
+```python
+matrix_mul[blockspergrid, threadsperblock](A, B, C)
+```
+
+This launches the CUDA kernel on the GPU:
+
+* `blockspergrid` specifies grid size.
+* `threadsperblock` specifies block size.
+
+Each thread computes one matrix element.
+
+---
+
+# Synchronization
+
+---
+
+## 18. Waiting for GPU Execution
+
+```python
+cuda.synchronize()
+```
+
+This ensures:
+
+* GPU completes all operations
+* before printing output.
+
+---
+
+# Output Section
+
+---
+
+## 19. Printing Result Matrix
+
+```python
+for i in range(rows):
+    for j in range(cols):
+        print(C[i][j], end=" ")
+    print()
+```
+
+The final resultant matrix is displayed row by row.
+
+---
+
+# Overall Working of Program
+
+1. User enters two matrices.
+2. Matrices are transferred for GPU computation.
+3. CUDA creates multiple threads.
+4. Each thread computes one matrix element.
+5. Results are stored in output matrix.
+6. Final matrix is displayed.
+
+---
+
+# Key Concepts Used
+
+* CUDA Programming
+* GPU Parallel Processing
+* CUDA Kernel
+* Threads and Blocks
+* Grid Configuration
+* Matrix Multiplication
+* Numba CUDA
+* NumPy Arrays
+* Synchronization

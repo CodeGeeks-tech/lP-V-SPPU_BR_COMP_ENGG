@@ -1,0 +1,97 @@
+# 1. CUDA
+
+CUDA (Compute Unified Device Architecture) is a parallel computing platform and programming model developed by NVIDIA. It enables programmers to use the GPU for general-purpose processing instead of only graphics rendering. CUDA allows execution of thousands of threads simultaneously, which improves performance for computationally intensive tasks like vector addition, matrix multiplication, image processing, and deep learning applications.
+
+---
+
+# 2. GPU Parallel Processing
+
+GPU parallel processing is a technique where multiple operations are executed simultaneously using the many cores available in a Graphics Processing Unit (GPU). Unlike CPUs that focus on sequential processing, GPUs are optimized for handling large numbers of parallel tasks. In vector addition, multiple vector elements can be added at the same time, significantly reducing execution time for large datasets.
+
+---
+
+# 3. Vector Addition
+
+Vector addition is a mathematical operation in which corresponding elements of two vectors are added to produce a third vector. If A and B are input vectors, then the resultant vector C is calculated as:
+[
+C[i] = A[i] + B[i]
+]
+This operation is highly suitable for parallel execution because each computation is independent of the others.
+
+---
+
+# 4. CUDA Kernel
+
+A CUDA kernel is a special function that runs on the GPU and is executed by multiple threads in parallel. Kernels are defined using the `@cuda.jit` decorator in Python with Numba. In vector addition, each thread in the kernel calculates one element of the output vector independently, enabling parallel computation.
+
+---
+
+# 5. Threads in CUDA
+
+A thread is the smallest execution unit in CUDA programming. Each thread performs operations on individual data elements. During vector addition, one thread computes one vector element. CUDA creates many threads simultaneously, allowing the GPU to process large vectors efficiently in parallel.
+
+---
+
+# 6. Blocks in CUDA
+
+Threads in CUDA are organized into groups called blocks. Each block contains a fixed number of threads that can cooperate through shared memory and synchronization. Blocks improve execution management and help distribute work efficiently across GPU cores. Multiple blocks together form a grid.
+
+---
+
+# 7. Grid in CUDA
+
+A grid is a collection of blocks in CUDA programming. When a kernel is launched, CUDA organizes threads into blocks and blocks into a grid. The grid structure allows scalable parallel execution for large datasets. In vector addition, the grid ensures that enough threads are available to process all vector elements.
+
+---
+
+# 8. Numba Library
+
+Numba is a Python library that provides Just-In-Time (JIT) compilation for Python programs. It allows Python code to run efficiently on CPUs and GPUs using CUDA. By using `numba.cuda`, programmers can write CUDA programs in Python without needing low-level CUDA C/C++ programming, making GPU programming simpler and faster.
+
+---
+
+# 9. NumPy Arrays
+
+NumPy is a Python library used for numerical and scientific computing. It provides efficient multidimensional array operations. In CUDA programming, NumPy arrays are used to store vector data because they are memory-efficient and compatible with GPU operations through Numba.
+
+---
+
+# 10. Thread Indexing
+
+Thread indexing is used to identify which thread processes which data element. CUDA provides functions like `cuda.grid(1)` to calculate the global thread index. This index helps each thread access the correct vector element during parallel execution.
+
+---
+
+# 11. Synchronization
+
+Synchronization ensures that all GPU threads complete execution before the program proceeds further. In CUDA Python, `cuda.synchronize()` is used to wait until all kernel operations finish. This guarantees correct output and prevents incomplete computations.
+
+---
+
+# 12. Parallel Computing
+
+Parallel computing is a computing method in which multiple tasks are executed simultaneously to improve performance and reduce execution time. CUDA uses parallel computing on GPUs to process large amounts of data efficiently. Applications such as simulations, AI, graphics, and scientific computing commonly use parallel processing.
+
+---
+
+# 13. Memory Management in CUDA
+
+CUDA memory management involves transferring data between CPU memory (host) and GPU memory (device). Efficient memory usage is important for better GPU performance. In Python CUDA programming using Numba, memory transfer is handled automatically when NumPy arrays are passed to CUDA kernels.
+
+---
+
+# 14. CUDA Execution Configuration
+
+Execution configuration defines how many threads and blocks will execute the CUDA kernel. It is specified during kernel launch using:
+
+```python
+kernel[blocks_per_grid, threads_per_block]()
+```
+
+Proper configuration ensures optimal GPU utilization and efficient parallel execution.
+
+---
+
+# 15. Advantages of CUDA
+
+CUDA provides several advantages such as high-speed parallel execution, efficient GPU utilization, reduced computation time, scalability for large datasets, and support for scientific and AI applications. It enables faster execution compared to traditional sequential CPU-based programs for data-parallel problems.

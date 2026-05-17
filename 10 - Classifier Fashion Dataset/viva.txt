@@ -1,0 +1,81 @@
+Viva Questions and Answers
+CNN using Fashion MNIST Dataset
+1. What is CNN?
+
+CNN (Convolutional Neural Network) is a deep learning algorithm mainly used for image processing and image classification tasks.
+
+2. Why is CNN used for image classification?
+
+CNN automatically extracts important image features such as edges, shapes, and textures, making it highly effective for image classification.
+
+3. What is Fashion MNIST dataset?
+
+Fashion MNIST is a dataset containing 70,000 grayscale images of fashion products divided into 10 clothing categories.
+
+4. What is the size of Fashion MNIST images?
+
+Each image in the Fashion MNIST dataset is of size 28 × 28 pixels.
+
+5. How many classes are present in Fashion MNIST?
+
+There are 10 classes such as T-shirt, Trouser, Dress, Sneaker, Bag, etc.
+
+6. What is deep learning?
+
+Deep learning is a subset of machine learning that uses neural networks with multiple hidden layers to solve complex problems.
+
+7. What is a neural network?
+
+A neural network is a computational model inspired by the human brain that learns patterns from data.
+
+8. What is the purpose of normalization?
+
+Normalization scales pixel values between 0 and 1 to improve model performance and training speed.
+
+9. Why do we divide pixel values by 255?
+
+Because image pixel values range from 0 to 255. Dividing by 255 converts them into normalized values between 0 and 1.
+
+10. What is a convolution layer?
+
+The convolution layer applies filters on images to extract important features like edges and patterns.
+
+11. What is ReLU activation function?
+
+ReLU (Rectified Linear Unit) converts negative values to zero and keeps positive values unchanged.
+
+12. What is MaxPooling?
+
+MaxPooling reduces image dimensions by selecting the maximum value from a region of the feature map.
+
+13. Why is pooling used?
+
+Pooling reduces computational complexity and helps prevent overfitting.
+
+14. What is a Flatten layer?
+
+The Flatten layer converts multidimensional feature maps into a one-dimensional vector.
+
+15. What is a Dense layer?
+
+A Dense layer is a fully connected neural network layer used for final classification.
+
+16. What is Dropout?
+
+Dropout is a regularization technique that randomly disables neurons during training to reduce overfitting.
+
+17. What is Softmax function?
+
+Softmax converts output values into probabilities for multi-class classification.
+
+18. Which optimizer is used in this practical?
+
+Adam optimizer is used for faster and efficient model training.
+
+19. What is epoch?
+
+An epoch is one complete pass of the training dataset through the neural network.
+
+20. What is accuracy?
+
+Accuracy is the percentage of correctly classified predictions made by the model.

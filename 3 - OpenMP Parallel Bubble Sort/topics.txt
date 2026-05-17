@@ -1,0 +1,69 @@
+# 1. Bubble Sort
+
+Bubble Sort is a simple comparison-based sorting algorithm in which adjacent elements are repeatedly compared and swapped if they are in the wrong order. After every iteration, the largest element moves to its correct position at the end of the array. The algorithm continues until the array becomes completely sorted. Bubble Sort is easy to understand and implement but is inefficient for large datasets because its average and worst-case time complexity is O(n²).
+
+---
+
+# 2. Sequential Bubble Sort
+
+Sequential Bubble Sort executes all comparisons and swaps one after another using a single processor or thread. Each iteration depends on the result of the previous comparison, making the execution completely serial. It is simple to implement and suitable for small datasets, but performance decreases significantly for larger inputs due to its quadratic time complexity.
+
+---
+
+# 3. Parallel Bubble Sort
+
+Parallel Bubble Sort improves performance by performing multiple comparisons simultaneously using parallel processing techniques. Since traditional Bubble Sort has data dependency issues, Odd-Even Transposition Sort is commonly used for parallel implementation. In this approach, independent adjacent pairs are compared and swapped concurrently, allowing better utilization of multiple CPU cores.
+
+---
+
+# 4. Odd-Even Transposition Sort
+
+Odd-Even Transposition Sort is the parallel version of Bubble Sort. The sorting process is divided into two phases: even phase and odd phase. During the even phase, pairs like (0,1), (2,3), and (4,5) are compared simultaneously. During the odd phase, pairs like (1,2), (3,4), and (5,6) are processed. Since these operations are independent, they can be executed in parallel efficiently.
+
+---
+
+# 5. OpenMP
+
+OpenMP (Open Multi-Processing) is an API used for parallel programming in C, C++, and Fortran. It provides compiler directives, library routines, and environment variables for creating and managing multiple threads. OpenMP simplifies parallel programming by allowing developers to parallelize loops and sections of code without manually handling thread creation and synchronization.
+
+---
+
+# 6. `#pragma omp parallel for`
+
+`#pragma omp parallel for` is an OpenMP directive used to parallelize loops. It automatically divides loop iterations among multiple threads, enabling concurrent execution. In this practical, the directive is used during the even and odd phases of the sorting algorithm so that multiple element comparisons and swaps can occur simultaneously, improving parallel performance.
+
+---
+
+# 7. Multithreading
+
+Multithreading is a technique in which multiple threads execute different parts of a program simultaneously. Each thread runs independently while sharing the same memory space. Multithreading improves CPU utilization, reduces execution time, and increases application performance, especially for computationally intensive tasks and large datasets.
+
+---
+
+# 8. Parallel Computing
+
+Parallel Computing is a computing technique where multiple operations are executed simultaneously using multiple processors or cores. The main goal is to reduce execution time and improve computational efficiency. Parallel computing is widely used in scientific simulations, machine learning, graphics processing, and large-scale data processing applications.
+
+---
+
+# 9. Execution Time Measurement
+
+Execution time measurement is used to evaluate the performance of algorithms. In this practical, execution time is measured using the OpenMP function `omp_get_wtime()`, which returns the wall-clock time. By comparing sequential and parallel execution times, the efficiency and performance improvement achieved through parallel processing can be analyzed.
+
+---
+
+# 10. Time Complexity
+
+Time Complexity represents the amount of time an algorithm requires relative to the input size. Bubble Sort has a worst-case and average-case time complexity of O(n²), meaning execution time increases rapidly as the number of elements increases. Parallelization can reduce practical execution time but does not change the theoretical complexity of the algorithm.
+
+---
+
+# 11. Synchronization in Parallel Programming
+
+Synchronization is the coordination between multiple threads to ensure correct execution and avoid data conflicts. In parallel sorting algorithms, synchronization ensures that all threads complete one phase before moving to the next phase. Proper synchronization is important to maintain data consistency and correctness in parallel programs.
+
+---
+
+# 12. Performance Comparison
+
+Performance comparison involves analyzing the efficiency of sequential and parallel algorithms based on execution time. Sequential algorithms use a single thread, while parallel algorithms utilize multiple threads. For small datasets, sequential execution may appear faster due to thread overhead, whereas parallel algorithms generally perform better for large datasets and complex computations.

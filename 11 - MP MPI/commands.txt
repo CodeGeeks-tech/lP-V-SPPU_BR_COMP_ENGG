@@ -1,0 +1,143 @@
+# 1. Install MPI
+
+## Ubuntu / Linux
+
+```bash
+sudo apt update
+sudo apt install mpich
+```
+
+OR
+
+```bash
+sudo apt install openmpi-bin openmpi-common libopenmpi-dev
+```
+
+---
+
+# 2. Install Python Packages
+
+```bash
+pip install mpi4py numpy
+```
+
+If using Jupyter Notebook:
+
+```bash
+pip install notebook ipykernel
+```
+
+---
+
+# 3. Check MPI Installation
+
+```bash
+mpiexec --version
+```
+
+OR
+
+```bash
+mpirun --version
+```
+
+---
+
+# 4. Create Python File
+
+In Jupyter:
+
+```python
+%%writefile quicksort_mpi.py
+```
+
+Paste your code.
+
+---
+
+# 5. Run MPI Program
+
+## Using 4 Processes
+
+```bash
+mpiexec -n 4 python quicksort_mpi.py
+```
+
+OR
+
+```bash
+mpirun -n 4 python quicksort_mpi.py
+```
+
+---
+
+# 6. Run Inside Jupyter Notebook
+
+```python
+!mpiexec -n 4 python quicksort_mpi.py
+```
+
+---
+
+# 7. If `mpiexec` Permission Error Comes
+
+Run:
+
+```bash
+export OMPI_ALLOW_RUN_AS_ROOT=1
+export OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+```
+
+Then run again:
+
+```bash
+mpiexec -n 4 python quicksort_mpi.py
+```
+
+---
+
+# 8. If `mpi4py` Error Comes
+
+Install again:
+
+```bash
+pip install --upgrade mpi4py
+```
+
+---
+
+# 9. Verify Installed Packages
+
+```bash
+pip list
+```
+
+Check:
+
+* mpi4py
+* numpy
+
+---
+
+# 10. Expected Output
+
+```text
+Sequential Sorted Array: [11 12 22 25 34 64 90]
+Sequential Execution Time: ...
+
+Parallel Sorted Array: [11 12 22 25 34 64 90]
+Parallel Execution Time: ...
+
+Speedup: ...
+```
+
+---
+
+# 11. Complete Minimal Setup (One Shot)
+
+```bash
+sudo apt update
+sudo apt install mpich -y
+pip install mpi4py numpy
+mpiexec -n 4 python quicksort_mpi.py
+```

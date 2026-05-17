@@ -1,0 +1,142 @@
+# Viva Questions and Answers
+
+---
+
+## 1. What is Parallel Computing?
+
+Parallel computing is a technique where multiple computations are performed simultaneously using multiple processors or threads to reduce execution time and improve performance.
+
+---
+
+## 2. What is OpenMP?
+
+OpenMP is an API used for parallel programming in C, C++, and Fortran. It provides compiler directives and library functions for multithreading on shared-memory systems.
+
+---
+
+## 3. Why is OpenMP used in this practical?
+
+OpenMP is used to perform Min, Max, Sum, and Average operations in parallel using multiple threads for faster execution.
+
+---
+
+## 4. What is reduction in OpenMP?
+
+Reduction is a process of combining results from multiple threads into a single final result using operations like sum, minimum, or maximum.
+
+---
+
+## 5. What is the syntax of reduction clause?
+
+```cpp
+#pragma omp parallel for reduction(operator:variable)
+```
+
+---
+
+## 6. Why is reduction necessary?
+
+Reduction prevents race conditions when multiple threads update the same variable simultaneously.
+
+---
+
+## 7. What is a race condition?
+
+A race condition occurs when multiple threads access and modify the same variable at the same time, producing unpredictable results.
+
+---
+
+## 8. Which reduction operators are used in this program?
+
+* `min`
+* `max`
+* `+`
+
+---
+
+## 9. Why is INT_MAX used in Min Reduction?
+
+`INT_MAX` is used to initialize the minimum variable with the largest possible integer value so any array element can become smaller than it.
+
+---
+
+## 10. Why is INT_MIN used in Max Reduction?
+
+`INT_MIN` is used to initialize the maximum variable with the smallest possible integer value so any array element can become larger than it.
+
+---
+
+## 11. What is multithreading?
+
+Multithreading is the execution of multiple threads concurrently within a single program.
+
+---
+
+## 12. What is a thread?
+
+A thread is the smallest unit of execution inside a process.
+
+---
+
+## 13. What is shared memory architecture?
+
+In shared memory architecture, all threads share the same memory space and can access common variables directly.
+
+---
+
+## 14. What is the purpose of `#pragma omp parallel for`?
+
+It divides loop iterations among multiple threads for parallel execution.
+
+---
+
+## 15. How is average calculated in this program?
+
+Average is calculated using:
+
+```text
+Average = Sum / Number of Elements
+```
+
+---
+
+## 16. What are the advantages of parallel reduction?
+
+* Faster execution
+* Better CPU utilization
+* Efficient handling of large datasets
+* Reduced computation time
+
+---
+
+## 17. What header file is required for OpenMP?
+
+```cpp
+#include <omp.h>
+```
+
+---
+
+## 18. How do you compile an OpenMP program in C++?
+
+```bash
+g++ filename.cpp -fopenmp
+```
+
+---
+
+## 19. What happens if reduction is not used?
+
+Incorrect output may occur due to race conditions when multiple threads update the same variable.
+
+---
+
+## 20. What are the applications of reduction operations?
+
+Reduction operations are used in:
+
+* Scientific computing
+* Data analysis
+* Machine learning
+* Image processing
+* High-performance computing (HPC)

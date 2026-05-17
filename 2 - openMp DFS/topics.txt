@@ -1,0 +1,87 @@
+# 1. Graph
+
+A graph is a non-linear data structure consisting of vertices (nodes) and edges connecting those vertices. Graphs are used to represent networks such as social networks, road maps, computer networks, and web links. There are two main types of graphs: directed and undirected graphs. In this practical, an undirected graph is used where connections between vertices work in both directions. The graph is represented using an adjacency list for efficient storage and traversal.
+
+---
+
+# 2. Depth First Search (DFS)
+
+Depth First Search (DFS) is a graph traversal algorithm that explores a graph deeply before backtracking. Starting from a source vertex, DFS visits one adjacent node completely before moving to another branch. DFS can be implemented recursively or iteratively using a stack. It is widely used in path finding, cycle detection, topological sorting, maze solving, and connected component analysis.
+
+---
+
+# 3. Iterative DFS
+
+Iterative DFS is a non-recursive implementation of Depth First Search using a stack data structure. Instead of function call recursion, vertices are pushed and popped manually from the stack. The top element of the stack is processed first, making traversal follow Last In First Out (LIFO) order. Iterative DFS avoids recursion overhead and provides better control over traversal operations.
+
+---
+
+# 4. Stack Data Structure
+
+A stack is a linear data structure that follows the Last In First Out (LIFO) principle. The last inserted element is removed first. In DFS traversal, a stack is used to store vertices that need to be explored later. Operations such as push and pop are performed during traversal. In this practical, the stack helps simulate recursive DFS behavior iteratively.
+
+---
+
+# 5. Adjacency List
+
+An adjacency list is a method of representing a graph where each vertex stores a list of its neighboring vertices. It is memory efficient compared to adjacency matrices, especially for sparse graphs. In this practical, a map of vectors is used as an adjacency list to store graph connections dynamically. This representation allows fast insertion and traversal of neighbors.
+
+---
+
+# 6. OpenMP
+
+OpenMP (Open Multi-Processing) is an API used for parallel programming in C, C++, and Fortran. It provides compiler directives, library functions, and environment variables to create parallel programs easily. OpenMP allows tasks to run simultaneously using multiple CPU cores. In this practical, OpenMP is used to process neighboring vertices in parallel during DFS traversal.
+
+---
+
+# 7. Parallel Programming
+
+Parallel programming is a technique where multiple tasks execute simultaneously to improve performance and reduce execution time. It utilizes multiple processors or CPU cores for concurrent execution. Parallel programming is important for handling large computational problems efficiently. In this practical, graph neighbors are processed in parallel using OpenMP threads.
+
+---
+
+# 8. OpenMP Parallel For Directive
+
+The `#pragma omp parallel for` directive is used in OpenMP to divide loop iterations among multiple threads automatically. Each thread executes a portion of the loop concurrently. This increases speed for independent operations. In this practical, the directive is applied while traversing adjacent vertices so that neighbor processing happens in parallel.
+
+---
+
+# 9. Critical Section
+
+A critical section is a part of a program that must be executed by only one thread at a time to avoid race conditions. In OpenMP, `#pragma omp critical` ensures synchronized access to shared resources. In this practical, the stack is shared among threads, so the critical section prevents multiple threads from modifying the stack simultaneously.
+
+---
+
+# 10. Race Condition
+
+A race condition occurs when multiple threads access and modify shared data simultaneously without proper synchronization, leading to unpredictable results. Race conditions can cause incorrect outputs or program crashes. In parallel DFS, shared resources such as the stack and visited map can create race conditions. OpenMP critical sections help reduce such problems.
+
+---
+
+# 11. Multithreading
+
+Multithreading is the execution of multiple threads within a single program simultaneously. Each thread performs a separate task independently. Multithreading improves CPU utilization and application performance. OpenMP internally creates multiple threads to execute loop iterations concurrently in this practical.
+
+---
+
+# 12. Undirected Graph
+
+An undirected graph is a graph where edges do not have direction. If there is an edge between vertex A and vertex B, traversal can occur in both directions. In this practical, every edge is inserted twice in the adjacency list to represent bidirectional connectivity. Undirected graphs are commonly used in social networks and communication systems.
+
+---
+
+# 13. Map in C++
+
+A map in C++ is an associative container that stores data in key-value pairs. It provides efficient searching, insertion, and deletion operations. In this practical, a map is used to store adjacency lists and visited status of vertices using string keys. Maps allow dynamic vertex names instead of fixed integer indexing.
+
+---
+
+# 14. Time Complexity of DFS
+
+The time complexity of DFS is (O(V + E)), where (V) represents the number of vertices and (E) represents the number of edges in the graph. DFS visits every vertex and edge once during traversal. This makes DFS efficient for graph exploration and analysis problems. Parallel execution may further improve practical performance for large graphs.
+
+---
+
+# 15. Applications of DFS
+
+DFS is used in many real-world applications such as path finding, web crawling, cycle detection, maze solving, topological sorting, connected component identification, and network analysis. It is also used in artificial intelligence, game development, and operating systems for resource traversal and dependency checking.

@@ -1,0 +1,227 @@
+# ✅ Commands to Run Your CNN Fashion MNIST Practical
+
+Assuming you are using:
+
+* Windows
+* VS Code / Jupyter Notebook
+* Python installed
+
+---
+
+# ✅ Step 1 — Create Virtual Environment (Optional but Recommended)
+
+Open CMD or Terminal:
+
+```bash
+python -m venv tf_env
+```
+
+Activate it:
+
+## Windows
+
+```bash
+tf_env\Scripts\activate
+```
+
+---
+
+# ✅ Step 2 — Install Required Libraries
+
+Run these commands:
+
+```bash
+pip install tensorflow
+```
+
+```bash
+pip install pandas
+```
+
+```bash
+pip install numpy
+```
+
+```bash
+pip install matplotlib
+```
+
+```bash
+pip install scikit-learn
+```
+
+```bash
+pip install notebook
+```
+
+OR install everything together:
+
+```bash
+pip install tensorflow pandas numpy matplotlib scikit-learn notebook
+```
+
+---
+
+# ✅ Step 3 — Keep Dataset File in Same Folder
+
+Your files should look like:
+
+```text
+Project Folder/
+│
+├── DL3 FashionClothing.ipynb
+├── fashion-mnist_test.csv
+```
+
+OR if using train dataset:
+
+```text
+fashion-mnist_train.csv
+```
+
+---
+
+# ✅ Step 4 — Start Jupyter Notebook
+
+Run:
+
+```bash
+jupyter notebook
+```
+
+Browser will open automatically.
+
+---
+
+# ✅ Step 5 — Open Notebook
+
+Open:
+
+```text
+DL3 FashionClothing.ipynb
+```
+
+---
+
+# ✅ Step 6 — Run All Cells
+
+In Jupyter:
+
+```text
+Kernel → Restart & Run All
+```
+
+OR press:
+
+```text
+Shift + Enter
+```
+
+for each cell.
+
+---
+
+# ✅ If TensorFlow Gives Warning
+
+Ignore this:
+
+```text
+Do not pass input_shape/input_dim...
+```
+
+It is only a warning, not an error.
+
+Your code will still run correctly.
+
+---
+
+# ✅ If You Get "No module found"
+
+Install missing module like:
+
+```bash
+pip install module_name
+```
+
+Example:
+
+```bash
+pip install tensorflow
+```
+
+---
+
+# ✅ Verify TensorFlow Installation
+
+Run:
+
+```bash
+python
+```
+
+Then:
+
+```python
+import tensorflow as tf
+print(tf.__version__)
+```
+
+If version prints successfully → TensorFlow installed correctly.
+
+Exit:
+
+```python
+exit()
+```
+
+---
+
+# ✅ Direct Run Without Notebook (Optional)
+
+Convert notebook to Python file:
+
+```bash
+jupyter nbconvert --to script "DL3 FashionClothing.ipynb"
+```
+
+Run:
+
+```bash
+python "DL3 FashionClothing.py"
+```
+
+---
+
+# ✅ Expected Output
+
+You should see:
+
+* Dataset loaded
+* Model summary
+* Training epochs
+* Accuracy
+* Prediction images
+
+Example:
+
+```text
+Epoch 1/5
+accuracy: 0.89
+loss: 0.30
+```
+
+---
+
+# ✅ Final Working Command Set
+
+```bash
+python -m venv tf_env
+
+tf_env\Scripts\activate
+
+pip install tensorflow pandas numpy matplotlib scikit-learn notebook
+
+jupyter notebook
+```
+
+Then run notebook cells.

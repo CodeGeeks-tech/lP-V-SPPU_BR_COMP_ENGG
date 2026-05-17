@@ -1,0 +1,135 @@
+# Practical Write-up
+
+## Experiment: CUDA Program for Addition of Two Large Vectors
+
+---
+
+# Aim
+
+To implement a CUDA program for addition of two large vectors using GPU parallel processing and compare efficient execution using CUDA threads.
+
+---
+
+# Theory
+
+CUDA (Compute Unified Device Architecture) is a parallel computing platform developed by NVIDIA that enables execution of programs on the GPU. GPUs contain thousands of cores that can execute multiple threads simultaneously, making them suitable for data-parallel operations.
+
+Vector addition is one of the simplest parallel computing problems where corresponding elements of two vectors are added independently. Since each addition operation is independent, CUDA allows multiple elements to be processed simultaneously using threads.
+
+In CUDA programming:
+
+* **Kernel** is a function executed on the GPU.
+* **Thread** performs computation on one data element.
+* **Block** is a group of threads.
+* **Grid** is a collection of blocks.
+
+For vector addition:
+[
+C[i] = A[i] + B[i]
+]
+
+Each CUDA thread computes one element of the resultant vector.
+
+Advantages of CUDA Vector Addition:
+
+* Faster execution for large data
+* Efficient parallel computation
+* Better utilization of GPU resources
+* Reduced CPU workload
+
+---
+
+# Algorithm
+
+### Algorithm: Vector Addition using CUDA
+
+1. Start
+2. Import required libraries (`numba`, `numpy`, `math`)
+3. Define CUDA kernel function `vector_add()`
+4. Read size of vectors from user
+5. Input elements of vector A
+6. Input elements of vector B
+7. Convert vectors into NumPy arrays
+8. Create output vector C initialized with zeros
+9. Define number of threads per block
+10. Calculate number of blocks required
+11. Launch CUDA kernel using grid and block dimensions
+12. Each thread computes:
+    [
+    C[i] = A[i] + B[i]
+    ]
+13. Synchronize GPU execution
+14. Display resultant vector
+15. Stop
+
+---
+
+# Flowchart
+
+```text
+                ┌─────────────┐
+                │    Start    │
+                └──────┬──────┘
+                       │
+                       ▼
+          ┌──────────────────────┐
+          │ Import Libraries     │
+          └─────────┬────────────┘
+                    │
+                    ▼
+         ┌────────────────────────┐
+         │ Define CUDA Kernel     │
+         └─────────┬──────────────┘
+                   │
+                   ▼
+        ┌──────────────────────────┐
+        │ Read Size of Vectors     │
+        └──────────┬───────────────┘
+                   │
+                   ▼
+        ┌──────────────────────────┐
+        │ Input Vector A & B       │
+        └──────────┬───────────────┘
+                   │
+                   ▼
+        ┌──────────────────────────┐
+        │ Create Output Vector C   │
+        └──────────┬───────────────┘
+                   │
+                   ▼
+        ┌──────────────────────────┐
+        │ Configure CUDA Threads   │
+        │ and Blocks               │
+        └──────────┬───────────────┘
+                   │
+                   ▼
+        ┌──────────────────────────┐
+        │ Launch CUDA Kernel       │
+        └──────────┬───────────────┘
+                   │
+                   ▼
+        ┌──────────────────────────┐
+        │ Perform Vector Addition  │
+        └──────────┬───────────────┘
+                   │
+                   ▼
+        ┌──────────────────────────┐
+        │ Synchronize GPU          │
+        └──────────┬───────────────┘
+                   │
+                   ▼
+        ┌──────────────────────────┐
+        │ Display Result Vector    │
+        └──────────┬───────────────┘
+                   │
+                   ▼
+              ┌─────────┐
+              │  Stop   │
+              └─────────┘
+```
+
+---
+
+# Conclusion
+
+Thus, the CUDA program for addition of two large vectors was successfully implemented using GPU parallel processing. The program demonstrated efficient execution of vector operations using CUDA threads and blocks.

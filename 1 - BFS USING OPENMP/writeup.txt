@@ -1,0 +1,131 @@
+# Experiment No: Parallel Breadth First Search (BFS) using OpenMP
+
+# Aim
+
+To design and implement Parallel Breadth First Search (BFS) for an undirected graph using OpenMP.
+
+---
+
+# Theory
+
+Breadth First Search (BFS) is a graph traversal algorithm that visits vertices level by level starting from a selected source vertex. It first explores all neighboring vertices of the current node before moving to the next level. BFS is commonly used in shortest path finding, network traversal, web crawling, and social network analysis.
+
+Parallel BFS improves the performance of traditional BFS by processing multiple neighboring vertices simultaneously using parallel programming techniques. In this experiment, OpenMP is used for parallelization. OpenMP is an API that supports multi-threaded programming in C and C++ through compiler directives.
+
+The graph is represented using an adjacency list, and a queue is used to perform BFS traversal. The OpenMP directive:
+
+```cpp
+#pragma omp parallel for
+```
+
+is used to process adjacent vertices in parallel, thereby reducing execution time for large graphs.
+
+---
+
+# Algorithm
+
+1. Start
+
+2. Input the number of vertices `V`
+
+3. Input the number of edges `E`
+
+4. Create an adjacency list for graph representation
+
+5. Repeat for all edges:
+
+   * Read vertices `u` and `v`
+   * Add edge between `u` and `v`
+
+6. Input the starting vertex
+
+7. Create:
+
+   * `visited` map to track visited nodes
+   * `queue` for BFS traversal
+
+8. Mark starting vertex as visited
+
+9. Insert starting vertex into queue
+
+10. Repeat until queue becomes empty:
+
+* Remove front node from queue
+* Print current node
+* Traverse adjacent vertices in parallel using OpenMP
+* If adjacent vertex is not visited:
+
+  * Mark it as visited
+  * Insert it into queue
+
+11. Stop
+
+---
+
+# Flowchart Explanation
+
+1. Start the program
+
+2. Read number of vertices and edges
+
+3. Create graph using adjacency list
+
+4. Read all graph edges
+
+5. Read starting vertex
+
+6. Mark starting vertex as visited and push into queue
+
+7. Check whether queue is empty:
+
+   * If YES → Stop
+   * If NO → Continue
+
+8. Remove front node from queue
+
+9. Print current node
+
+10. Process all adjacent vertices in parallel using OpenMP
+
+11. If adjacent node is not visited:
+
+* Mark it visited
+* Push into queue
+
+12. Repeat until queue becomes empty
+
+13. Stop
+
+---
+
+# Time Complexity
+
+**O(V + E)**
+
+Where:
+
+* `V` = Number of vertices
+* `E` = Number of edges
+
+---
+
+# Space Complexity
+
+**O(V + E)**
+
+---
+
+# Applications
+
+* Social Network Analysis
+* Web Crawling
+* Path Finding Algorithms
+* Network Broadcasting
+* AI and Machine Learning
+* Routing Algorithms
+
+---
+
+# Conclusion
+
+Thus, the Parallel Breadth First Search (BFS) algorithm was successfully implemented using OpenMP. The use of parallel processing improves traversal efficiency by processing neighboring vertices concurrently. This experiment demonstrates the use of parallel programming concepts in graph traversal algorithms.

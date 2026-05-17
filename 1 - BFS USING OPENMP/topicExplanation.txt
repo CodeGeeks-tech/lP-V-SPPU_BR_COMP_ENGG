@@ -1,0 +1,295 @@
+# Topic Explanation Used in the Code
+
+---
+
+# 1. Graph
+
+A graph is a non-linear data structure consisting of:
+
+* Vertices (nodes)
+* Edges (connections)
+
+Example:
+
+```text
+A --- B
+|     |
+C --- D
+```
+
+In this program:
+
+* Vertices are stored as strings.
+* Edges are stored using an adjacency list.
+
+---
+
+# 2. Adjacency List
+
+Adjacency list is a way to represent a graph.
+
+In the code:
+
+```cpp id="s7ryod"
+map<string, vector<string> > adj;
+```
+
+* `map` stores each vertex.
+* `vector` stores neighboring vertices.
+
+Example:
+
+```text
+A -> B C
+B -> A D
+C -> A D
+```
+
+Advantages:
+
+* Memory efficient
+* Fast traversal
+* Best for sparse graphs
+
+---
+
+# 3. Breadth First Search (BFS)
+
+BFS is a graph traversal algorithm.
+
+It visits:
+
+* First the source node
+* Then all neighboring nodes
+* Then next level nodes
+
+It works level by level.
+
+Example:
+
+```text
+        A
+      /   \
+     B     C
+    / \
+   D   E
+```
+
+BFS Traversal:
+
+```text
+A B C D E
+```
+
+---
+
+# 4. Queue in BFS
+
+Queue follows FIFO (First In First Out).
+
+Used because BFS processes nodes level-wise.
+
+In the code:
+
+```cpp id="ltvwkk"
+queue<string> q;
+```
+
+Operations:
+
+* `push()` → Insert element
+* `pop()` → Remove front element
+* `front()` → Access front element
+
+---
+
+# 5. Visited Array / Map
+
+Used to avoid revisiting nodes.
+
+In the code:
+
+```cpp id="krzfc5"
+map<string, bool> visited;
+```
+
+If node already visited:
+
+* Skip traversal
+* Prevent infinite loops
+
+---
+
+# 6. OpenMP
+
+OpenMP is an API for parallel programming in C/C++.
+
+It creates multiple threads automatically.
+
+Header file:
+
+```cpp id="5g3u1q"
+#include <omp.h>
+```
+
+Used for:
+
+* Parallel execution
+* Faster computation
+* Multithreading
+
+---
+
+# 7. Parallel Programming
+
+Parallel programming means:
+
+* Multiple tasks execute simultaneously
+* Improves performance
+
+In this code:
+
+* Neighbor vertices are processed in parallel.
+
+---
+
+# 8. OpenMP Parallel For
+
+Directive used:
+
+```cpp id="9m2vze"
+#pragma omp parallel for
+```
+
+Purpose:
+
+* Splits loop iterations among multiple threads.
+
+Example:
+If loop has 8 iterations and 4 threads:
+
+* Each thread handles 2 iterations.
+
+In this program:
+
+* Adjacent vertices are explored simultaneously.
+
+---
+
+# 9. Critical Section
+
+Critical section allows:
+
+* Only one thread at a time
+
+In code:
+
+```cpp id="i9e9cf"
+#pragma omp critical
+```
+
+Why needed?
+Because:
+
+* `queue`
+* `visited`
+
+are shared resources.
+
+Without critical section:
+
+* Race condition may occur.
+
+---
+
+# 10. Race Condition
+
+Race condition occurs when:
+
+* Multiple threads access same data simultaneously
+* Results become incorrect
+
+Critical section prevents this problem.
+
+---
+
+# 11. Multithreading
+
+Multithreading means:
+
+* Multiple threads run concurrently.
+
+Benefits:
+
+* Faster execution
+* Better CPU utilization
+
+OpenMP automatically manages threads.
+
+---
+
+# 12. Undirected Graph
+
+This graph is undirected.
+
+Meaning:
+
+If:
+
+```text
+A B
+```
+
+Then:
+
+* A connected to B
+* B connected to A
+
+Code:
+
+```cpp id="gv9u26"
+adj[u].push_back(v);
+adj[v].push_back(u);
+```
+
+---
+
+# 13. Time Complexity
+
+For BFS:
+
+```text
+O(V + E)
+```
+
+Where:
+
+* `V` = Vertices
+* `E` = Edges
+
+Each node and edge is visited once.
+
+---
+
+# 14. Space Complexity
+
+```text
+O(V + E)
+```
+
+Because memory is used for:
+
+* Adjacency list
+* Queue
+* Visited map
+
+---
+
+# 15. Real Life Applications
+
+* Google Maps shortest path
+* Social network analysis
+* Web crawling
+* Network routing
+* AI path finding
+* Recommendation systems

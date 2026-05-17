@@ -1,0 +1,156 @@
+# Practical No. 9
+
+# Classification using Deep Neural Network
+
+---
+
+# Aim
+
+To implement binary classification using Deep Neural Networks (DNN) for classifying IMDB movie reviews as positive or negative based on the text content of reviews.
+
+---
+
+# Theory
+
+Deep Neural Network (DNN) is a type of Artificial Neural Network having multiple hidden layers between input and output layers. DNN is capable of learning complex patterns from data and is widely used in Natural Language Processing (NLP), image processing, speech recognition, and classification tasks.
+
+In this practical, IMDB movie review dataset is used for sentiment analysis. Sentiment analysis is the process of identifying whether a text expresses positive or negative sentiment.
+
+The text reviews are first preprocessed by converting text to lowercase, removing special symbols and HTML tags. Since neural networks cannot directly process text data, the reviews are converted into numerical vectors using TF-IDF Vectorization.
+
+The Deep Neural Network contains:
+
+* Input Layer
+* Hidden Layers with ReLU activation
+* Output Layer with Sigmoid activation
+
+The sigmoid activation function is used because the problem is binary classification.
+
+The model is trained using:
+
+* Binary Crossentropy Loss Function
+* Adam Optimizer
+
+Finally, the trained model predicts whether a movie review is positive or negative.
+
+---
+
+# Software Requirements
+
+* Python
+* Jupyter Notebook
+* TensorFlow
+* NumPy
+* Pandas
+* Matplotlib
+* Scikit-learn
+
+---
+
+# Hardware Requirements
+
+* Minimum 4 GB RAM
+* Intel i3/i5 Processor or higher
+* Windows/Linux Operating System
+
+---
+
+# Algorithm
+
+1. Start
+2. Import required libraries
+3. Load IMDB dataset using Pandas
+4. Preprocess text data:
+
+   * Convert to lowercase
+   * Remove HTML tags
+   * Remove special characters
+5. Convert labels:
+
+   * Positive → 1
+   * Negative → 0
+6. Convert text into numerical vectors using TF-IDF Vectorizer
+7. Split dataset into training and testing data
+8. Create Deep Neural Network model:
+
+   * Input Layer
+   * Hidden Layers
+   * Output Layer
+9. Compile model using Adam optimizer and binary crossentropy loss
+10. Train the model using training dataset
+11. Evaluate model accuracy using testing dataset
+12. Predict sentiment for new review input
+13. Display result
+14. Stop
+
+---
+
+# Flowchart
+
+```text
+            +------------------+
+            |      Start       |
+            +------------------+
+                     |
+                     v
+        +------------------------+
+        | Import Libraries       |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Load IMDB Dataset      |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Text Preprocessing     |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | TF-IDF Vectorization   |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Train-Test Split       |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Build DNN Model        |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Train Model            |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Evaluate Accuracy      |
+        +------------------------+
+                     |
+                     v
+        +------------------------+
+        | Predict Sentiment      |
+        +------------------------+
+                     |
+                     v
+            +------------------+
+            |       Stop       |
+            +------------------+
+```
+
+---
+
+# Result
+
+Thus, binary classification using Deep Neural Network was successfully implemented on the IMDB movie review dataset to classify reviews as positive or negative.
+
+---
+
+# Conclusion
+
+The Deep Neural Network successfully learned patterns from movie review text data and achieved good accuracy in sentiment classification. This practical demonstrates the application of Deep Learning and NLP techniques for binary text classification problems.

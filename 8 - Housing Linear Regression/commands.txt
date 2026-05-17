@@ -1,0 +1,210 @@
+Run these commands step-by-step in CMD/Terminal for your SPPU LP-V practical.
+
+---
+
+# 1. Create Virtual Environment (Optional but Recommended)
+
+```bash
+python -m venv tf_env
+```
+
+Activate it:
+
+## Windows
+
+```bash
+tf_env\Scripts\activate
+```
+
+---
+
+# 2. Install Required Libraries
+
+## Main libraries
+
+```bash
+pip install tensorflow pandas numpy matplotlib scikit-learn jupyter
+```
+
+---
+
+# 3. Check Installation
+
+```bash
+python -c "import tensorflow as tf; print(tf.__version__)"
+```
+
+If TensorFlow version prints successfully → everything is installed correctly.
+
+---
+
+# 4. Start Jupyter Notebook
+
+Go to your project folder:
+
+```bash
+cd path_to_your_folder
+```
+
+Example:
+
+```bash
+cd E:\noteebook
+```
+
+Then run:
+
+```bash
+jupyter notebook
+```
+
+Browser will open automatically.
+
+---
+
+# 5. Open Notebook
+
+Open:
+
+```text
+8- [Correct dataset] housing linear regression (1).ipynb
+```
+
+---
+
+# 6. Keep Dataset in Same Folder
+
+Make sure:
+
+```text
+HousingData.csv
+```
+
+is in same folder as notebook.
+
+Otherwise:
+
+```python
+pd.read_csv("HousingData.csv")
+```
+
+will give error.
+
+---
+
+# 7. Run All Cells
+
+In Jupyter:
+
+```text
+Kernel → Restart & Run All
+```
+
+OR press:
+
+```text
+Shift + Enter
+```
+
+for each cell.
+
+---
+
+# 8. If TensorFlow Error Comes
+
+Install specific stable version:
+
+```bash
+pip install tensorflow==2.15.0
+```
+
+---
+
+# 9. If Warning Comes
+
+This warning:
+
+```text
+Do not pass input_shape/input_dim...
+```
+
+is already fixed in your code using:
+
+```python
+Input(shape=(X_train.shape[1],))
+```
+
+So ignore old warning.
+
+---
+
+# 10. If Jupyter Not Found
+
+Run:
+
+```bash
+pip install notebook
+```
+
+Then:
+
+```bash
+jupyter notebook
+```
+
+---
+
+# 11. If matplotlib Graph Not Showing
+
+Add at top:
+
+```python
+%matplotlib inline
+```
+
+---
+
+# 12. Complete Installation Command (Single Command)
+
+If nothing is installed:
+
+```bash
+pip install tensorflow pandas numpy matplotlib scikit-learn notebook jupyter
+```
+
+---
+
+# 13. Important Practical Viva Commands
+
+## Check installed packages
+
+```bash
+pip list
+```
+
+## Check Python version
+
+```bash
+python --version
+```
+
+## Check TensorFlow version
+
+```bash
+python -c "import tensorflow as tf; print(tf.__version__)"
+```
+
+---
+
+# Expected Output After Running
+
+You should get:
+
+* Dataset loaded
+* Training started
+* Loss decreasing
+* MAE/MSE/RMSE values
+* Graphs displayed
+* Actual vs Predicted values
+
+Then your practical is successful.

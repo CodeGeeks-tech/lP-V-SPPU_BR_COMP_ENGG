@@ -1,0 +1,391 @@
+# Code Explanation – Parallel Bubble Sort using OpenMP
+
+---
+
+# Header Files
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+#include <iomanip>
+```
+
+### Explanation
+
+* `iostream` → Used for input and output operations.
+* `vector` → Used for dynamic array storage.
+* `omp.h` → Contains OpenMP functions and directives.
+* `iomanip` → Used for formatting execution time output.
+
+---
+
+# Namespace
+
+```cpp
+using namespace std;
+```
+
+### Explanation
+
+Allows use of standard C++ objects like `cout`, `cin`, and `vector` without writing `std::`.
+
+---
+
+# Sequential Bubble Sort Function
+
+```cpp
+void sequentialBubbleSort(vector<int>& arr)
+```
+
+### Explanation
+
+This function performs normal Bubble Sort using a single thread.
+
+---
+
+## Size of Array
+
+```cpp
+int n = arr.size();
+```
+
+Stores the total number of elements in the array.
+
+---
+
+## Outer Loop
+
+```cpp
+for (int i = 0; i < n - 1; i++)
+```
+
+Controls the number of passes required for sorting.
+
+Each pass places one largest element in its correct position.
+
+---
+
+## Inner Loop
+
+```cpp
+for (int j = 0; j < n - i - 1; j++)
+```
+
+Compares adjacent elements.
+
+`n - i - 1` avoids checking already sorted elements.
+
+---
+
+## Comparison and Swap
+
+```cpp
+if (arr[j] > arr[j + 1]) {
+    swap(arr[j], arr[j + 1]);
+}
+```
+
+If the current element is greater than the next element, they are swapped.
+
+---
+
+# Parallel Bubble Sort Function
+
+```cpp
+void parallelBubbleSort(vector<int>& arr)
+```
+
+### Explanation
+
+This function performs Bubble Sort in parallel using OpenMP.
+
+It uses the Odd-Even Transposition Sort method.
+
+---
+
+## Array Size
+
+```cpp
+int n = arr.size();
+```
+
+Stores the number of elements.
+
+---
+
+## Main Loop
+
+```cpp
+for (int i = 0; i < n; i++)
+```
+
+Repeats sorting phases multiple times until the array becomes sorted.
+
+---
+
+# Even Phase
+
+```cpp
+#pragma omp parallel for
+for (int j = 0; j < n - 1; j += 2)
+```
+
+### Explanation
+
+OpenMP divides loop iterations among multiple threads.
+
+This phase compares:
+
+```txt
+(0,1), (2,3), (4,5)...
+```
+
+Since pairs are independent, they can execute simultaneously.
+
+---
+
+## Swap in Even Phase
+
+```cpp
+if (arr[j] > arr[j + 1]) {
+    swap(arr[j], arr[j + 1]);
+}
+```
+
+Swaps adjacent elements if they are in the wrong order.
+
+---
+
+# Odd Phase
+
+```cpp
+#pragma omp parallel for
+for (int j = 1; j < n - 1; j += 2)
+```
+
+### Explanation
+
+This phase compares:
+
+```txt
+(1,2), (3,4), (5,6)...
+```
+
+These operations are also independent and executed in parallel.
+
+---
+
+# Print Array Function
+
+```cpp
+void printArray(vector<int>& arr)
+```
+
+### Explanation
+
+Prints all elements of the array.
+
+---
+
+## Printing Loop
+
+```cpp
+for (int i = 0; i < arr.size(); i++)
+```
+
+Traverses the array element by element.
+
+---
+
+## Display Elements
+
+```cpp
+cout << arr[i] << " ";
+```
+
+Prints array elements separated by spaces.
+
+---
+
+# Main Function
+
+```cpp
+int main()
+```
+
+Execution starts from the `main()` function.
+
+---
+
+# Input Number of Elements
+
+```cpp
+int n;
+
+cout << "Enter number of elements: ";
+cin >> n;
+```
+
+Reads the size of the array.
+
+---
+
+# Create Arrays
+
+```cpp
+vector<int> arr(n), arr2(n);
+```
+
+* `arr` → Used for sequential sorting
+* `arr2` → Used for parallel sorting
+
+Two arrays are used so both algorithms receive the same input.
+
+---
+
+# Input Array Elements
+
+```cpp
+for (int i = 0; i < n; i++) {
+    cin >> arr[i];
+    arr2[i] = arr[i];
+}
+```
+
+Reads array elements and copies them into both arrays.
+
+---
+
+# Sequential Execution Timing
+
+```cpp
+double start1 = omp_get_wtime();
+```
+
+Stores starting time before sequential sorting.
+
+---
+
+## Sequential Sort Call
+
+```cpp
+sequentialBubbleSort(arr);
+```
+
+Calls sequential sorting function.
+
+---
+
+## End Time
+
+```cpp
+double end1 = omp_get_wtime();
+```
+
+Stores ending time after sorting.
+
+---
+
+# Parallel Execution Timing
+
+```cpp
+double start2 = omp_get_wtime();
+```
+
+Stores start time for parallel sorting.
+
+---
+
+## Parallel Sort Call
+
+```cpp
+parallelBubbleSort(arr2);
+```
+
+Calls parallel sorting function.
+
+---
+
+## End Time
+
+```cpp
+double end2 = omp_get_wtime();
+```
+
+Stores ending time for parallel sorting.
+
+---
+
+# Display Sequential Result
+
+```cpp
+cout << "\nSequential Bubble Sort:\n";
+printArray(arr);
+```
+
+Prints sorted array obtained using sequential sorting.
+
+---
+
+# Format Output
+
+```cpp
+cout << fixed << setprecision(10);
+```
+
+Displays execution time with decimal precision.
+
+---
+
+# Print Sequential Time
+
+```cpp
+cout << "Sequential Execution Time: "
+     << end1 - start1 << " seconds\n";
+```
+
+Calculates and displays sequential execution time.
+
+---
+
+# Display Parallel Result
+
+```cpp
+cout << "\nParallel Bubble Sort:\n";
+printArray(arr2);
+```
+
+Prints sorted array obtained using parallel sorting.
+
+---
+
+# Print Parallel Time
+
+```cpp
+cout << "Parallel Execution Time: "
+     << end2 - start2 << " seconds\n";
+```
+
+Calculates and displays parallel execution time.
+
+---
+
+# Return Statement
+
+```cpp
+return 0;
+```
+
+Indicates successful program execution.
+
+---
+
+# Overall Working of Program
+
+1. User enters array elements.
+2. Array is copied into two arrays.
+3. Sequential Bubble Sort is performed and timed.
+4. Parallel Bubble Sort using OpenMP is performed and timed.
+5. Both sorted arrays and execution times are displayed.
+6. Performance comparison between sequential and parallel execution is observed.

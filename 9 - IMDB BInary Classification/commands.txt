@@ -1,0 +1,209 @@
+# Step 1 — Install Python Packages
+
+Open CMD/Terminal and run:
+
+```bash
+pip install numpy pandas matplotlib scikit-learn tensorflow notebook
+```
+
+If TensorFlow gives issue, use:
+
+```bash
+pip install tensorflow-cpu
+```
+
+---
+
+# Step 2 — Check Files
+
+Keep both files in SAME folder:
+
+```text
+IMDB Dataset.csv
+IMDB Movie review.ipynb
+```
+
+---
+
+# Step 3 — Open Jupyter Notebook
+
+Go to that folder in CMD:
+
+```bash
+cd path_to_your_folder
+```
+
+Example:
+
+```bash
+cd D:\LP5
+```
+
+Then run:
+
+```bash
+jupyter notebook
+```
+
+Browser will open automatically.
+
+---
+
+# Step 4 — Open Notebook
+
+Click:
+
+```text
+IMDB Movie review.ipynb
+```
+
+---
+
+# Step 5 — Run Notebook
+
+In Jupyter:
+
+```text
+Kernel → Restart & Run All
+```
+
+OR
+
+Press:
+
+```text
+Shift + Enter
+```
+
+cell by cell.
+
+---
+
+# Optional — Create Virtual Environment (Recommended)
+
+```bash
+python -m venv tf_env
+```
+
+Activate:
+
+## Windows
+
+```bash
+tf_env\Scripts\activate
+```
+
+## Linux/Mac
+
+```bash
+source tf_env/bin/activate
+```
+
+Then install packages:
+
+```bash
+pip install numpy pandas matplotlib scikit-learn tensorflow notebook
+```
+
+---
+
+# Verify Installations
+
+Run:
+
+```bash
+python
+```
+
+Then:
+
+```python
+import tensorflow as tf
+print(tf.__version__)
+```
+
+If version prints successfully → setup correct.
+
+Exit:
+
+```python
+exit()
+```
+
+---
+
+# Common Errors + Fix
+
+## 1. TensorFlow Not Found
+
+Error:
+
+```text
+ModuleNotFoundError: No module named 'tensorflow'
+```
+
+Fix:
+
+```bash
+pip install tensorflow
+```
+
+---
+
+## 2. Jupyter Not Found
+
+Fix:
+
+```bash
+pip install notebook
+```
+
+---
+
+## 3. Dataset File Not Found
+
+Error:
+
+```text
+FileNotFoundError: IMDB Dataset.csv
+```
+
+Fix:
+
+* Put CSV in same folder as notebook
+  OR
+* Give full path:
+
+```python
+df = pd.read_csv(r"D:\LP5\IMDB Dataset.csv")
+```
+
+---
+
+## 4. Keras Warning
+
+This warning is okay:
+
+```text
+Do not pass input_shape argument
+```
+
+Program still works properly.
+
+---
+
+# Final One-Line Setup Command
+
+If everything missing:
+
+```bash
+pip install numpy pandas matplotlib scikit-learn tensorflow notebook
+```
+
+Then:
+
+```bash
+jupyter notebook
+```
+
+Run notebook.

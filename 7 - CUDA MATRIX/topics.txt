@@ -1,0 +1,81 @@
+# 1. CUDA
+
+CUDA (Compute Unified Device Architecture) is a parallel computing platform developed by NVIDIA that allows programmers to use GPU resources for general-purpose computing. CUDA enables execution of thousands of threads simultaneously, making computations much faster compared to traditional CPU execution. It is widely used in scientific computing, machine learning, image processing, and matrix operations because GPUs can process multiple data elements in parallel efficiently.
+
+---
+
+# 2. GPU Computing
+
+GPU computing is the use of a Graphics Processing Unit (GPU) to perform computational tasks instead of relying only on the CPU. Unlike CPUs that contain a few powerful cores, GPUs contain thousands of smaller cores optimized for parallel execution. This architecture makes GPUs highly suitable for repetitive mathematical operations such as matrix multiplication, vector addition, deep learning, and simulations.
+
+---
+
+# 3. Matrix Multiplication
+
+Matrix multiplication is a mathematical operation in which rows of the first matrix are multiplied with columns of the second matrix to produce a resultant matrix. It is commonly used in computer graphics, artificial intelligence, scientific calculations, and data analysis. In parallel computing, matrix multiplication is important because each element of the output matrix can be computed independently using separate GPU threads.
+
+---
+
+# 4. CUDA Kernel Function
+
+A CUDA kernel is a special function executed on the GPU in parallel by many threads. It is defined using decorators such as `@cuda.jit` in Python Numba. In matrix multiplication, the kernel assigns each thread the task of calculating one element of the resultant matrix. The kernel runs simultaneously across multiple GPU cores, significantly improving performance.
+
+---
+
+# 5. Parallel Processing
+
+Parallel processing is a technique where multiple computations are performed at the same time instead of sequentially. In CUDA programming, many threads execute concurrently on the GPU, reducing overall execution time. Matrix multiplication benefits greatly from parallel processing because each matrix element calculation is independent and can be assigned to separate threads.
+
+---
+
+# 6. Threads and Blocks in CUDA
+
+CUDA organizes execution using threads, blocks, and grids. A thread performs a single task, such as computing one matrix element. Multiple threads are grouped into blocks, and blocks together form a grid. This hierarchy allows efficient workload distribution across GPU cores. In this practical, `(16,16)` threads per block are used for two-dimensional matrix calculations.
+
+---
+
+# 7. Grid and Block Configuration
+
+Grid and block configuration determines how GPU threads are arranged during execution. Threads per block define the number of threads in one block, while blocks per grid determine how many blocks are needed to cover all matrix elements. Proper configuration ensures efficient utilization of GPU resources and correct parallel execution of matrix multiplication.
+
+---
+
+# 8. Numba Library
+
+Numba is a Python library that provides Just-In-Time (JIT) compilation and CUDA support for GPU programming. It allows developers to write CUDA programs directly in Python without using low-level CUDA C/C++ code. Numba simplifies GPU programming while still providing high-performance parallel execution capabilities.
+
+---
+
+# 9. NumPy Arrays
+
+NumPy is a Python library used for numerical and array-based computations. In CUDA programming, matrices are stored as NumPy arrays because they provide efficient memory management and compatibility with GPU operations. NumPy arrays allow easy storage, manipulation, and transfer of matrix data for parallel processing.
+
+---
+
+# 10. cuda.grid(2)
+
+`cuda.grid(2)` is a CUDA function used to obtain two-dimensional thread indices. It returns the row and column position of the currently executing thread in the grid. In matrix multiplication, these indices help each thread identify which element of the resultant matrix it needs to compute.
+
+---
+
+# 11. Synchronization in CUDA
+
+Synchronization ensures that all GPU threads complete execution before the program proceeds further. The function `cuda.synchronize()` is used to wait until all kernel operations are finished. This prevents incomplete or incorrect output and guarantees that the final matrix result is fully computed before printing.
+
+---
+
+# 12. CUDA Memory Management
+
+CUDA memory management involves transferring and storing data between CPU memory and GPU memory. During matrix multiplication, input matrices are copied to GPU-accessible memory, processed by GPU threads, and the output matrix is returned to the CPU. Efficient memory handling is essential for achieving high performance in CUDA applications.
+
+---
+
+# 13. Python with CUDA
+
+Python with CUDA combines the simplicity of Python programming with the power of GPU acceleration. Libraries like Numba enable CUDA programming directly in Python syntax, making GPU development easier for students and developers. This approach reduces code complexity while still providing high computational performance.
+
+---
+
+# 14. Advantages of CUDA Matrix Multiplication
+
+CUDA-based matrix multiplication provides faster execution compared to sequential CPU implementation because multiple matrix elements are calculated simultaneously. It improves performance for large datasets and computationally intensive tasks. CUDA also enables better hardware utilization of GPUs and is widely used in AI, simulations, graphics rendering, and scientific applications.

@@ -1,0 +1,80 @@
+Viva Questions and Answers
+1. What is Deep Neural Network (DNN)?
+
+A Deep Neural Network is an Artificial Neural Network having multiple hidden layers between input and output layers used to learn complex patterns from data.
+
+2. What is binary classification?
+
+Binary classification is a machine learning task where data is classified into two classes only, such as positive and negative.
+
+3. Why is IMDB dataset used in this practical?
+
+IMDB dataset is used because it contains labeled movie reviews that help train the model for sentiment analysis.
+
+4. What is sentiment analysis?
+
+Sentiment analysis is the process of determining whether a text expresses positive, negative, or neutral emotion.
+
+5. Why is preprocessing required in NLP?
+
+Preprocessing removes unnecessary symbols, HTML tags, and noise from text data to improve model accuracy.
+
+6. What is TF-IDF?
+
+TF-IDF stands for Term Frequency–Inverse Document Frequency. It converts text into numerical vectors based on word importance.
+
+7. Why cannot neural networks directly process text data?
+
+Neural networks work only with numerical data, so text must first be converted into numerical vectors.
+
+8. What is the role of hidden layers in DNN?
+
+Hidden layers perform feature extraction and help the model learn complex relationships from input data.
+
+9. What is ReLU activation function?
+
+ReLU (Rectified Linear Unit) returns positive values directly and converts negative values to zero.
+
+10. Why is sigmoid activation used in output layer?
+
+Sigmoid activation gives output between 0 and 1, making it suitable for binary classification problems.
+
+11. What is an epoch?
+
+An epoch is one complete cycle through the entire training dataset during model training.
+
+12. What is batch size?
+
+Batch size is the number of samples processed before updating the model weights.
+
+13. What is overfitting?
+
+Overfitting occurs when a model learns training data too well and performs poorly on unseen data.
+
+14. What is the purpose of train-test split?
+
+Train-test split separates data into training and testing sets for model training and evaluation.
+
+15. What is TensorFlow?
+
+TensorFlow is an open-source deep learning framework developed by Google for machine learning applications.
+
+16. What is Keras?
+
+Keras is a high-level API used for building and training neural networks easily.
+
+17. What is binary crossentropy loss?
+
+Binary crossentropy is a loss function used in binary classification to measure prediction error.
+
+18. What is Adam optimizer?
+
+Adam optimizer is an optimization algorithm used to improve training speed and accuracy.
+
+19. How does the model predict sentiment?
+
+The model converts review text into vectors and predicts output probability using the trained neural network.
+
+20. What are real-world applications of sentiment analysis?
+
+Sentiment analysis is used in product reviews, social media monitoring, customer feedback analysis, and recommendation systems.

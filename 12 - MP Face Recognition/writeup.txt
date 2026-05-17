@@ -1,0 +1,117 @@
+# Mini Project: Human Face Recognition
+
+---
+
+# Aim
+
+To develop a Human Face Recognition system using Python and OpenCV that detects the presence of human faces in an image using the Haar Cascade Classifier technique.
+
+---
+
+# Theory
+
+Human Face Recognition is a computer vision application used to identify or detect human faces from digital images or video streams. In this project, OpenCV and Haar Cascade Classifier are used for face detection. Haar Cascade is a machine learning-based approach where a classifier is trained using positive and negative images. The system first converts the image into grayscale format and then scans different regions of the image to detect facial features such as eyes, nose, and mouth. If a face is detected, the system draws a rectangular bounding box around it and displays a message indicating successful detection. This technology is widely used in security systems, attendance systems, surveillance, and mobile applications.
+
+---
+
+# Software Requirements
+
+* Python 3.x
+* OpenCV Library
+* Matplotlib
+* Jupyter Notebook / VS Code
+
+---
+
+# Hardware Requirements
+
+* Computer/Laptop
+* Minimum 4 GB RAM
+* Webcam or Input Image
+
+---
+
+# Algorithm
+
+1. Start the program.
+2. Import required libraries such as OpenCV and Matplotlib.
+3. Load Haar Cascade Classifier XML file.
+4. Read the input image.
+5. Resize the image if required.
+6. Convert the image into grayscale format.
+7. Apply Haar Cascade face detection method.
+8. Check whether a face is detected.
+9. If face detected:
+
+   * Draw rectangle around face.
+   * Display “Face Detected”.
+10. Else:
+
+* Display “Face Not Detected”.
+
+11. Show output image.
+12. Stop the program.
+
+---
+
+# Flowchart
+
+```plaintext
+            ┌──────────────┐
+            │    START     │
+            └──────┬───────┘
+                   │
+                   ▼
+      ┌────────────────────────┐
+      │ Import Required        │
+      │ Libraries              │
+      └────────┬───────────────┘
+               │
+               ▼
+      ┌────────────────────────┐
+      │ Load Haar Cascade      │
+      │ Classifier             │
+      └────────┬───────────────┘
+               │
+               ▼
+      ┌────────────────────────┐
+      │ Read Input Image       │
+      └────────┬───────────────┘
+               │
+               ▼
+      ┌────────────────────────┐
+      │ Convert Image to Gray  │
+      └────────┬───────────────┘
+               │
+               ▼
+      ┌────────────────────────┐
+      │ Detect Face using      │
+      │ detectMultiScale()     │
+      └────────┬───────────────┘
+               │
+         ┌─────▼─────┐
+         │ Face Found│
+         └─────┬─────┘
+          Yes  │   No
+               │
+     ┌─────────▼─────────┐
+     │ Draw Rectangle &  │
+     │ Show Detection    │
+     └─────────┬─────────┘
+               │
+               ▼
+      ┌────────────────────────┐
+      │ Display Output Image   │
+      └────────┬───────────────┘
+               │
+               ▼
+          ┌────────┐
+          │  STOP  │
+          └────────┘
+```
+
+---
+
+# Conclusion
+
+The Human Face Recognition project was successfully implemented using Python and OpenCV. The system detects human faces from images using Haar Cascade Classifier efficiently and displays the detected face with a bounding box. This project demonstrates the practical application of computer vision and image processing techniques in real-world systems.

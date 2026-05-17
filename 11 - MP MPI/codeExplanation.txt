@@ -1,0 +1,295 @@
+# Code Explanation
+
+---
+
+## 1. Importing Required Libraries
+
+```python
+from mpi4py import MPI
+import numpy as np
+```
+
+* `mpi4py` is used for MPI-based parallel programming in Python.
+* `numpy` is used for array operations and numerical computations.
+
+---
+
+## 2. Quick Sort Function
+
+```python
+def quicksort(arr):
+```
+
+This function implements the Quick Sort algorithm recursively.
+
+---
+
+### Base Condition
+
+```python
+if len(arr) <= 1:
+    return arr
+```
+
+* If the array contains 0 or 1 element, it is already sorted.
+* The function returns the array directly.
+
+---
+
+### Selecting Pivot Element
+
+```python
+pivot = arr[len(arr) // 2]
+```
+
+* The middle element of the array is selected as the pivot.
+
+---
+
+### Partitioning Array
+
+```python
+left = arr[arr < pivot]
+middle = arr[arr == pivot]
+right = arr[arr > pivot]
+```
+
+* `left` stores elements smaller than pivot.
+* `middle` stores elements equal to pivot.
+* `right` stores elements greater than pivot.
+
+---
+
+### Recursive Sorting
+
+```python
+return np.concatenate((quicksort(left), middle, quicksort(right)))
+```
+
+* Quick Sort is recursively applied on left and right subarrays.
+* All parts are merged using `concatenate()`.
+
+---
+
+# 3. Initializing MPI
+
+```python
+comm = MPI.COMM_WORLD
+```
+
+* Creates the default MPI communicator containing all processes.
+
+---
+
+# 4. Getting Rank of Process
+
+```python
+rank = comm.Get_rank()
+```
+
+* Returns the unique ID of each process.
+* Rank 0 acts as the root process.
+
+---
+
+# 5. Getting Total Number of Processes
+
+```python
+size = comm.Get_size()
+```
+
+* Returns total number of MPI processes.
+
+---
+
+# 6. Root Process Creates Input Data
+
+```python
+if rank == 0:
+```
+
+* Only the root process initializes the array.
+
+---
+
+### Input Array
+
+```python
+data = np.array([64, 34, 25, 12, 22, 11, 90], dtype='i')
+```
+
+* Creates the input array using NumPy.
+
+---
+
+# 7. Sequential Execution Timing
+
+```python
+seq_start = MPI.Wtime()
+```
+
+* Starts timer for sequential Quick Sort.
+
+---
+
+### Sequential Sorting
+
+```python
+seq_result = quicksort(data.copy())
+```
+
+* Performs normal sequential Quick Sort.
+
+---
+
+### Ending Sequential Timer
+
+```python
+seq_end = MPI.Wtime()
+```
+
+* Stops sequential timer.
+
+---
+
+### Calculating Sequential Time
+
+```python
+sequential_time = seq_end - seq_start
+```
+
+* Computes total sequential execution time.
+
+---
+
+# 8. Splitting Array into Chunks
+
+```python
+chunks = np.array_split(data, size)
+```
+
+* Divides the array into smaller chunks based on number of processes.
+
+Example:
+
+```text
+Process 0 → [64, 34]
+Process 1 → [25, 12]
+Process 2 → [22, 11]
+Process 3 → [90]
+```
+
+---
+
+# 9. Scatter Operation
+
+```python
+local_data = comm.scatter(chunks, root=0)
+```
+
+* Distributes one chunk to each process.
+
+---
+
+# 10. Local Parallel Sorting
+
+```python
+local_sorted = quicksort(local_data)
+```
+
+* Each process independently sorts its own chunk.
+
+---
+
+# 11. Gather Operation
+
+```python
+gathered = comm.gather(local_sorted, root=0)
+```
+
+* Collects sorted chunks from all processes back to root process.
+
+---
+
+# 12. Final Merge and Sorting
+
+```python
+result = quicksort(np.concatenate(gathered))
+```
+
+* Merges all sorted chunks into one array.
+* Final Quick Sort ensures completely sorted output.
+
+---
+
+# 13. Parallel Execution Timing
+
+```python
+parallel_start = MPI.Wtime()
+```
+
+* Starts parallel execution timer.
+
+```python
+parallel_end = MPI.Wtime()
+```
+
+* Stops parallel execution timer.
+
+---
+
+### Calculating Parallel Time
+
+```python
+parallel_time = parallel_end - parallel_start
+```
+
+* Computes total parallel execution time.
+
+---
+
+# 14. Speedup Calculation
+
+```python
+speedup = sequential_time / parallel_time
+```
+
+* Measures performance improvement due to parallel execution.
+
+---
+
+# 15. Displaying Results
+
+```python
+print("Sequential Sorted Array:", seq_result)
+print("Parallel Sorted Array:", result)
+```
+
+* Displays sorted arrays.
+
+```python
+print("Sequential Execution Time:", sequential_time)
+print("Parallel Execution Time:", parallel_time)
+```
+
+* Displays execution times.
+
+```python
+print("Speedup:", speedup)
+```
+
+* Displays speedup value.
+
+---
+
+# Overall Working of Program
+
+1. Root process creates input array.
+2. Sequential Quick Sort is executed and timed.
+3. Array is divided into chunks.
+4. MPI scatter distributes chunks among processes.
+5. Each process sorts its chunk in parallel.
+6. MPI gather collects sorted chunks.
+7. Root process merges and sorts final array.
+8. Parallel execution time and speedup are calculated.
+9. Final results are displayed.

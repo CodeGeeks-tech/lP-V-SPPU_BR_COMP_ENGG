@@ -1,0 +1,352 @@
+# Code Explanation
+
+---
+
+# 1. Importing Required Libraries
+
+```python
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+```
+
+These libraries are used for:
+
+* `pandas` → handling dataset
+* `numpy` → numerical operations
+* `matplotlib` → plotting graphs
+
+---
+
+```python
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+```
+
+These modules are used for:
+
+* Splitting dataset into training/testing data
+* Feature scaling
+* Calculating evaluation metrics
+
+---
+
+```python
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Input
+```
+
+These modules are used to:
+
+* Create Deep Neural Network model
+* Add layers and neurons
+
+---
+
+# 2. Loading Dataset
+
+```python
+data = pd.read_csv("HousingData.csv")
+```
+
+This statement loads the Boston Housing dataset into the dataframe named `data`.
+
+---
+
+# 3. Displaying Dataset
+
+```python
+data.head()
+```
+
+Displays first 5 rows of dataset to understand the data structure.
+
+---
+
+# 4. Checking Missing Values
+
+```python
+data.isnull().sum()
+```
+
+Checks how many missing values are present in each column.
+
+---
+
+# 5. Handling Missing Values
+
+```python
+data = data.fillna(data.mean())
+```
+
+Replaces missing values with mean values of respective columns.
+
+This improves model training and avoids errors.
+
+---
+
+# 6. Separating Features and Target Variable
+
+```python
+X = data.drop("MEDV", axis=1)
+y = data["MEDV"]
+```
+
+* `X` contains input features
+* `y` contains target variable (house price)
+
+`MEDV` is removed from input features because it is the output.
+
+---
+
+# 7. Splitting Dataset
+
+```python
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+```
+
+Dataset is divided into:
+
+* 80% training data
+* 20% testing data
+
+Training data is used to train model and testing data is used for evaluation.
+
+---
+
+# 8. Feature Scaling
+
+```python
+scaler = StandardScaler()
+```
+
+Creates StandardScaler object for normalization.
+
+---
+
+```python
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+```
+
+Normalizes data using standardization.
+
+This improves training speed and accuracy.
+
+---
+
+# 9. Creating Deep Neural Network
+
+```python
+model = Sequential([
+```
+
+Creates Sequential neural network model.
+
+Sequential means layers are arranged one after another.
+
+---
+
+# 10. Input Layer
+
+```python
+Input(shape=(X_train.shape[1],))
+```
+
+Defines input layer.
+
+* `X_train.shape[1]` gives number of input features.
+
+---
+
+# 11. Hidden Layers
+
+```python
+Dense(128, activation='relu')
+Dense(64, activation='relu')
+Dense(32, activation='relu')
+```
+
+Creates hidden layers with:
+
+* 128 neurons
+* 64 neurons
+* 32 neurons
+
+`ReLU` activation function is used to learn complex patterns.
+
+---
+
+# 12. Output Layer
+
+```python
+Dense(1)
+```
+
+Creates output layer with 1 neuron because:
+
+* only one value (house price) is predicted.
+
+No activation function is used because it is a regression problem.
+
+---
+
+# 13. Compiling Model
+
+```python
+model.compile(
+    optimizer='adam',
+    loss='mse',
+    metrics=['mae']
+)
+```
+
+Compiles the model.
+
+* `adam` → optimizer
+* `mse` → loss function
+* `mae` → evaluation metric
+
+---
+
+# 14. Training Model
+
+```python
+history = model.fit(
+    X_train,
+    y_train,
+    epochs=100,
+    batch_size=32,
+    validation_split=0.2
+)
+```
+
+Trains the neural network.
+
+* `epochs=100` → model trains 100 times
+* `batch_size=32` → 32 samples processed at once
+* `validation_split=0.2` → 20% training data used for validation
+
+---
+
+# 15. Predicting Output
+
+```python
+y_pred = model.predict(X_test)
+```
+
+Predicts house prices using testing data.
+
+---
+
+# 16. Calculating MAE
+
+```python
+mae = mean_absolute_error(y_test, y_pred)
+```
+
+Calculates Mean Absolute Error.
+
+Lower value means better accuracy.
+
+---
+
+# 17. Calculating MSE
+
+```python
+mse = mean_squared_error(y_test, y_pred)
+```
+
+Calculates Mean Squared Error.
+
+Measures squared prediction error.
+
+---
+
+# 18. Calculating RMSE
+
+```python
+rmse = np.sqrt(mse)
+```
+
+Calculates Root Mean Squared Error.
+
+RMSE gives error in same unit as output.
+
+---
+
+# 19. Calculating R² Score
+
+```python
+r2 = r2_score(y_test, y_pred)
+```
+
+Measures how well predictions fit actual data.
+
+* Closer to 1 → better model
+
+---
+
+# 20. Printing Results
+
+```python
+print("MAE:", mae)
+print("MSE:", mse)
+print("RMSE:", rmse)
+print("R2 Score:", r2)
+```
+
+Displays evaluation metrics.
+
+---
+
+# 21. Plotting Loss Graph
+
+```python
+plt.plot(history.history['loss'])
+plt.plot(history.history['val_loss'])
+```
+
+Displays training loss and validation loss graph.
+
+Used to analyze model learning.
+
+---
+
+# 22. Plotting MAE Graph
+
+```python
+plt.plot(history.history['mae'])
+plt.plot(history.history['val_mae'])
+```
+
+Displays Mean Absolute Error graph during training.
+
+---
+
+# 23. Actual vs Predicted Graph
+
+```python
+plt.scatter(y_test, y_pred)
+```
+
+Compares actual house prices with predicted house prices visually.
+
+---
+
+# Final Conclusion
+
+The code successfully:
+
+* Loads dataset
+* Preprocesses data
+* Builds Deep Neural Network
+* Trains model
+* Predicts house prices
+* Evaluates performance
+* Displays graphical analysis
+
+Hence, Boston Housing Price Prediction using Deep Neural Network is implemented successfully.

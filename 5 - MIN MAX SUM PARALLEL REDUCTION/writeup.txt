@@ -1,0 +1,287 @@
+# Experiment No. 5
+
+# Aim
+
+To implement Min, Max, Sum, and Average operations using Parallel Reduction with OpenMP in C++.
+
+---
+
+# Theory
+
+Parallel Reduction is a technique used in parallel programming to combine values from multiple threads into a single result efficiently. OpenMP provides reduction clauses that automatically perform operations like sum, minimum, maximum, and multiplication across multiple threads without causing race conditions.
+
+In this practical, reduction operations are performed on an array of integers. The array is divided among multiple threads using OpenMP. Each thread computes partial results independently, and OpenMP combines them at the end of execution.
+
+The reduction clause improves performance by utilizing multicore processors and ensures thread-safe computation. Common reduction operations include:
+
+* `reduction(+:variable)` → Sum
+* `reduction(min:variable)` → Minimum
+* `reduction(max:variable)` → Maximum
+
+This technique is widely used in scientific computing, data analysis, and high-performance computing applications.
+
+---
+
+# Objectives
+
+* To understand parallel programming using OpenMP.
+* To perform reduction operations in parallel.
+* To compute minimum, maximum, sum, and average efficiently.
+* To compare sequential and parallel computation concepts.
+
+---
+
+# Software Requirements
+
+* Ubuntu/Linux or Windows
+* GCC Compiler with OpenMP support
+* VS Code / CodeBlocks / Dev C++
+
+---
+
+# Hardware Requirements
+
+* Intel/AMD Processor
+* Minimum 4 GB RAM
+
+---
+
+# Algorithm
+
+## Algorithm for Parallel Reduction Operations
+
+### Step 1:
+
+Start the program.
+
+### Step 2:
+
+Input the number of elements `n`.
+
+### Step 3:
+
+Store elements in an array/vector.
+
+### Step 4:
+
+Initialize:
+
+* `min_value = INT_MAX`
+* `max_value = INT_MIN`
+* `sum = 0`
+
+### Step 5:
+
+Use OpenMP parallel reduction for minimum operation.
+
+### Step 6:
+
+Use OpenMP parallel reduction for maximum operation.
+
+### Step 7:
+
+Use OpenMP parallel reduction for sum operation.
+
+### Step 8:
+
+Calculate average:
+
+```text
+Average = Sum / Number of Elements
+```
+
+### Step 9:
+
+Display minimum, maximum, sum, and average.
+
+### Step 10:
+
+Stop the program.
+
+---
+
+# Flowchart
+
+```text
+            ┌───────────────┐
+            │     Start     │
+            └──────┬────────┘
+                   │
+                   ▼
+         ┌───────────────────┐
+         │ Enter value of n  │
+         └────────┬──────────┘
+                  │
+                  ▼
+        ┌────────────────────┐
+        │ Input array values │
+        └────────┬───────────┘
+                 │
+                 ▼
+      ┌────────────────────────┐
+      │ Initialize min, max,   │
+      │ and sum variables      │
+      └────────┬───────────────┘
+               │
+               ▼
+     ┌──────────────────────────┐
+     │ Perform Parallel Min     │
+     │ Reduction using OpenMP   │
+     └────────┬─────────────────┘
+              │
+              ▼
+     ┌──────────────────────────┐
+     │ Perform Parallel Max     │
+     │ Reduction using OpenMP   │
+     └────────┬─────────────────┘
+              │
+              ▼
+     ┌──────────────────────────┐
+     │ Perform Parallel Sum     │
+     │ Reduction using OpenMP   │
+     └────────┬─────────────────┘
+              │
+              ▼
+      ┌───────────────────────┐
+      │ Calculate Average     │
+      └────────┬──────────────┘
+               │
+               ▼
+      ┌───────────────────────┐
+      │ Display All Results   │
+      └────────┬──────────────┘
+               │
+               ▼
+          ┌──────────┐
+          │   Stop   │
+          └──────────┘
+```
+
+---
+
+# Program
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <omp.h>
+#include <limits.h>
+
+using namespace std;
+
+// Min Reduction Function
+void Min_Reduction(vector<int>& arr) {
+
+    int min_value = INT_MAX;
+
+    #pragma omp parallel for reduction(min:min_value)
+    for (int i = 0; i < arr.size(); i++) {
+
+        if (arr[i] < min_value) {
+
+            min_value = arr[i];
+        }
+    }
+
+    cout << "\nMinimum Value = " << min_value << endl;
+}
+
+// Max Reduction Function
+void Max_Reduction(vector<int>& arr) {
+
+    int max_value = INT_MIN;
+
+    #pragma omp parallel for reduction(max:max_value)
+    for (int i = 0; i < arr.size(); i++) {
+
+        if (arr[i] > max_value) {
+
+            max_value = arr[i];
+        }
+    }
+
+    cout << "Maximum Value = " << max_value << endl;
+}
+
+// Sum Reduction Function
+void Sum_Reduction(vector<int>& arr) {
+
+    int sum = 0;
+
+    #pragma omp parallel for reduction(+:sum)
+    for (int i = 0; i < arr.size(); i++) {
+
+        sum += arr[i];
+    }
+
+    cout << "Sum = " << sum << endl;
+}
+
+// Average Reduction Function
+void Average_Reduction(vector<int>& arr) {
+
+    int sum = 0;
+
+    #pragma omp parallel for reduction(+:sum)
+    for (int i = 0; i < arr.size(); i++) {
+
+        sum += arr[i];
+    }
+
+    double average = (double)sum / arr.size();
+
+    cout << "Average = " << average << endl;
+}
+
+int main() {
+
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    vector<int> arr(n);
+
+    cout << "Enter elements:\n";
+
+    for (int i = 0; i < n; i++) {
+
+        cin >> arr[i];
+    }
+
+    Min_Reduction(arr);
+
+    Max_Reduction(arr);
+
+    Sum_Reduction(arr);
+
+    Average_Reduction(arr);
+
+    return 0;
+}
+```
+
+---
+
+# Sample Input
+
+```text
+Enter number of elements: 6
+Enter elements:
+10 25 5 40 15 20
+```
+
+# Sample Output
+
+```text
+Minimum Value = 5
+Maximum Value = 40
+Sum = 115
+Average = 19.1667
+```
+
+---
+
+# Conclusion
+
+Thus, Min, Max, Sum, and Average operations were successfully implemented using Parallel Reduction with OpenMP in C++. The program demonstrated efficient parallel computation using multiple threads while avoiding race conditions.

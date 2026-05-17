@@ -1,0 +1,409 @@
+# Code Explanation for Examiner
+
+## Header Files
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <map>
+#include <omp.h>
+```
+
+* `iostream` → Used for input and output operations.
+* `vector` → Used to store adjacency list neighbors dynamically.
+* `queue` → Used for BFS traversal.
+* `map` → Used to store adjacency list and visited status.
+* `omp.h` → Header file for OpenMP parallel programming.
+
+---
+
+```cpp
+using namespace std;
+```
+
+This allows us to use standard C++ names like `cout`, `cin`, `vector` without writing `std::`.
+
+---
+
+# Graph Class
+
+```cpp
+class Graph {
+```
+
+A class named `Graph` is created to represent the graph and BFS operations.
+
+---
+
+## Data Members
+
+```cpp
+int V;
+map<string, vector<string> > adj;
+```
+
+* `V` stores the number of vertices.
+* `adj` is an adjacency list.
+* The key is a vertex name of type `string`.
+* The value is a vector storing neighboring vertices.
+
+Example:
+
+```text
+A -> B C
+B -> A D
+```
+
+---
+
+# Constructor
+
+```cpp
+Graph(int V) {
+    this->V = V;
+}
+```
+
+* Constructor initializes the number of vertices.
+* `this->V` refers to the current object’s variable.
+
+---
+
+# addEdge Function
+
+```cpp
+void addEdge(string u, string v)
+```
+
+This function adds an edge between two vertices.
+
+---
+
+```cpp
+adj[u].push_back(v);
+adj[v].push_back(u);
+```
+
+* Since the graph is undirected, both connections are stored.
+* If edge is `A B`:
+
+  * `B` is added to adjacency list of `A`
+  * `A` is added to adjacency list of `B`
+
+---
+
+# parallelBFS Function
+
+```cpp
+void parallelBFS(string start)
+```
+
+This function performs Parallel Breadth First Search starting from the given vertex.
+
+---
+
+## Visited Map and Queue
+
+```cpp
+map<string, bool> visited;
+queue<string> q;
+```
+
+* `visited` keeps track of visited vertices.
+* `queue` is used for BFS traversal.
+
+---
+
+## Mark Start Node
+
+```cpp
+visited[start] = true;
+q.push(start);
+```
+
+* Starting vertex is marked visited.
+* It is inserted into the queue.
+
+---
+
+## Display Message
+
+```cpp
+cout << "\nParallel BFS Traversal: ";
+```
+
+Prints traversal heading.
+
+---
+
+# BFS Loop
+
+```cpp
+while (!q.empty())
+```
+
+This loop continues until the queue becomes empty.
+
+---
+
+## Get Front Node
+
+```cpp
+string node = q.front();
+q.pop();
+```
+
+* Front node is removed from queue.
+* Stored in variable `node`.
+
+---
+
+## Print Current Node
+
+```cpp
+cout << node << " ";
+```
+
+Displays current visited node.
+
+---
+
+# OpenMP Parallel Section
+
+```cpp
+#pragma omp parallel for
+```
+
+This directive parallelizes the loop using multiple threads.
+
+Different adjacent vertices are processed simultaneously.
+
+---
+
+# Traverse Adjacent Vertices
+
+```cpp
+for (int i = 0; i < adj[node].size(); i++)
+```
+
+This loop traverses all neighbors of current node.
+
+---
+
+## Get Neighbor
+
+```cpp
+string neighbor = adj[node][i];
+```
+
+Stores current adjacent vertex.
+
+---
+
+# Critical Section
+
+```cpp
+#pragma omp critical
+```
+
+Critical section ensures only one thread accesses shared resources at a time.
+
+This avoids race conditions while updating:
+
+* `visited`
+* `queue`
+
+---
+
+# Check Visited
+
+```cpp
+if (!visited[neighbor])
+```
+
+Checks whether neighbor is already visited.
+
+---
+
+# Mark and Push
+
+```cpp
+visited[neighbor] = true;
+q.push(neighbor);
+```
+
+* Neighbor is marked visited.
+* Inserted into queue for further traversal.
+
+---
+
+# End of BFS
+
+```cpp
+cout << endl;
+```
+
+Moves cursor to next line after traversal.
+
+---
+
+# Main Function
+
+```cpp
+int main()
+```
+
+Execution starts from main function.
+
+---
+
+# Read Vertices
+
+```cpp
+int V,E;
+```
+
+* `V` = Number of vertices
+* `E` = Number of edges
+
+---
+
+```cpp
+cout<<"Enter number of vertices: ";
+cin>>V;
+```
+
+Reads number of vertices.
+
+---
+
+# Create Graph Object
+
+```cpp
+Graph g(V);
+```
+
+Creates graph object.
+
+---
+
+# Read Edges
+
+```cpp
+cout<<"Enter number of edges: ";
+cin>>E;
+```
+
+Reads number of edges.
+
+---
+
+# Input Edges
+
+```cpp
+for(int i=0;i<E;i++)
+```
+
+Loop runs for all edges.
+
+---
+
+```cpp
+string u,v;
+cin>>u>>v;
+```
+
+Reads two connected vertices.
+
+---
+
+```cpp
+g.addEdge(u,v);
+```
+
+Adds edge into graph.
+
+---
+
+# Read Starting Vertex
+
+```cpp
+string start;
+```
+
+Stores starting node.
+
+---
+
+```cpp
+cin>>start;
+```
+
+Reads starting vertex from user.
+
+---
+
+# Call Parallel BFS
+
+```cpp
+g.parallelBFS(start);
+```
+
+Calls BFS traversal function.
+
+---
+
+# Return Statement
+
+```cpp
+return 0;
+```
+
+Indicates successful program execution.
+
+---
+
+# Overall Working of Program
+
+1. User enters graph details.
+2. Graph is stored using adjacency list.
+3. BFS traversal starts from source node.
+4. Adjacent vertices are processed in parallel using OpenMP.
+5. Traversal continues until all reachable vertices are visited.
+
+---
+
+# Important Viva Points
+
+## Why OpenMP is used?
+
+OpenMP is used to achieve parallelism using multiple threads.
+
+---
+
+## Which part is parallelized?
+
+Neighbor traversal loop:
+
+```cpp
+#pragma omp parallel for
+```
+
+---
+
+## Why critical section is required?
+
+To avoid race conditions while accessing shared queue and visited map.
+
+---
+
+## What data structure is used for graph?
+
+Adjacency List.
+
+---
+
+## Why queue is used in BFS?
+
+Queue maintains FIFO order required for level-wise traversal.

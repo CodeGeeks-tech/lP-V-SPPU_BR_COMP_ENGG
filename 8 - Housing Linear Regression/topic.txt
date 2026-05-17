@@ -1,0 +1,87 @@
+# 1. Deep Neural Network (DNN)
+
+A Deep Neural Network is an advanced machine learning model inspired by the human brain. It consists of multiple layers of interconnected neurons that process data and learn patterns automatically. The input layer receives data, hidden layers perform computations, and the output layer produces the final prediction. DNNs are capable of handling complex relationships in data and are widely used in prediction, classification, image processing, and artificial intelligence applications.
+
+---
+
+# 2. Linear Regression
+
+Linear Regression is a supervised machine learning algorithm used to predict continuous numerical values. It establishes a relationship between independent variables and a dependent variable using a mathematical equation. In this practical, linear regression is used to predict house prices based on different housing features. Since the output is a continuous value, regression techniques are suitable for this problem.
+
+---
+
+# 3. Boston Housing Dataset
+
+The Boston Housing Dataset is a popular dataset used for regression and prediction tasks. It contains various features related to houses and surrounding areas such as crime rate, average number of rooms, tax rate, and student-teacher ratio. The target variable is MEDV, which represents the median value of houses. This dataset is commonly used to train and evaluate machine learning and deep learning models.
+
+---
+
+# 4. TensorFlow
+
+TensorFlow is an open-source deep learning framework developed by Google. It is used for building and training machine learning and neural network models efficiently. TensorFlow provides tools for numerical computation, automatic differentiation, and GPU acceleration. In this practical, TensorFlow is used to create and train the Deep Neural Network for house price prediction.
+
+---
+
+# 5. Keras
+
+Keras is a high-level API integrated with TensorFlow that simplifies the process of building deep learning models. It provides easy-to-use functions for creating layers, training models, and evaluating performance. Keras helps developers quickly design neural networks without writing complex code. In this practical, Keras is used to build the Sequential Deep Neural Network model.
+
+---
+
+# 6. Data Preprocessing
+
+Data preprocessing is the process of preparing raw data before training a machine learning model. It includes handling missing values, separating features and target variables, splitting data into training and testing sets, and normalizing data. Proper preprocessing improves model accuracy and performance. In this practical, missing values are replaced with mean values and features are standardized using StandardScaler.
+
+---
+
+# 7. Feature Scaling / Normalization
+
+Feature scaling is used to bring all input features into a similar numerical range. Different features may have different units and scales, which can affect model training. StandardScaler normalizes data by converting it into a standard format with zero mean and unit variance. This improves the speed and accuracy of neural network training.
+
+---
+
+# 8. Training and Testing Dataset
+
+The dataset is divided into training and testing sets to evaluate model performance. The training dataset is used to teach the model patterns and relationships in the data, while the testing dataset is used to measure prediction accuracy on unseen data. This helps in checking whether the model generalizes well and avoids overfitting.
+
+---
+
+# 9. Activation Function (ReLU)
+
+ReLU (Rectified Linear Unit) is an activation function commonly used in deep learning models. It converts negative values to zero and keeps positive values unchanged. ReLU helps neural networks learn non-linear relationships and improves training speed. In this practical, ReLU activation is used in hidden layers of the Deep Neural Network.
+
+---
+
+# 10. Loss Function (MSE)
+
+A loss function measures the difference between actual output and predicted output. Mean Squared Error (MSE) is commonly used for regression problems. It calculates the average squared difference between actual and predicted values. Lower MSE indicates better prediction accuracy. In this practical, MSE is used during model training.
+
+---
+
+# 11. Optimizer (Adam)
+
+An optimizer updates model weights to minimize the loss function during training. Adam optimizer is one of the most efficient and widely used optimization algorithms in deep learning. It combines the advantages of momentum and adaptive learning rates, resulting in faster and stable training of neural networks.
+
+---
+
+# 12. Epochs and Batch Size
+
+An epoch represents one complete cycle of training through the entire dataset. Batch size refers to the number of samples processed before updating model weights. Multiple epochs improve learning, while batch size affects training speed and memory usage. In this practical, the model is trained using multiple epochs and a fixed batch size.
+
+---
+
+# 13. Evaluation Metrics
+
+Evaluation metrics are used to measure the performance of the model. MAE calculates average absolute error, MSE calculates average squared error, RMSE gives square root of MSE, and R² score measures how well predictions fit actual data. These metrics help analyze prediction accuracy and model quality.
+
+---
+
+# 14. Prediction
+
+Prediction is the process of generating output values using the trained model. After training, the Deep Neural Network predicts house prices for unseen test data. The predicted values are compared with actual values to evaluate model performance and accuracy.
+
+---
+
+# 15. Data Visualization
+
+Data visualization helps in understanding model performance using graphical representations. Graphs such as training loss curves and actual vs predicted plots are used to analyze learning progress and prediction accuracy. Visualization makes it easier to interpret the results of machine learning models.

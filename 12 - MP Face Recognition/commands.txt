@@ -1,0 +1,161 @@
+# Commands to Run Human Face Recognition Project
+
+## 1. Install Python Libraries
+
+Run these commands in terminal / command prompt:
+
+```bash
+pip install opencv-python
+```
+
+```bash
+pip install matplotlib
+```
+
+OR install together:
+
+```bash
+pip install opencv-python matplotlib
+```
+
+---
+
+# 2. Save Your Image
+
+Put your image in same folder as Python file.
+
+Example:
+
+```plaintext
+project_folder/
+│
+├── face_recognition.py
+├── True_face.jpg
+```
+
+Image name must match:
+
+```python
+img = cv2.imread('True_face.jpg')
+```
+
+---
+
+# 3. Save Python File
+
+Save code as:
+
+```plaintext
+face_recognition.py
+```
+
+---
+
+# 4. Run Program
+
+Open terminal in project folder and run:
+
+```bash
+python face_recognition.py
+```
+
+OR if Python 3:
+
+```bash
+python3 face_recognition.py
+```
+
+---
+
+# 5. For Jupyter Notebook
+
+Install notebook:
+
+```bash
+pip install notebook
+```
+
+Start notebook:
+
+```bash
+jupyter notebook
+```
+
+Then open `.ipynb` file and run all cells.
+
+---
+
+# 6. If OpenCV Error Comes
+
+Run:
+
+```bash
+pip install --upgrade opencv-python
+```
+
+---
+
+# 7. Check Installation
+
+Run:
+
+```bash
+python
+```
+
+Then:
+
+```python
+import cv2
+print(cv2.__version__)
+```
+
+If version prints successfully → OpenCV installed correctly.
+
+---
+
+# 8. Full Ready Commands (Exam Safe)
+
+Just copy-paste one by one:
+
+```bash
+pip install opencv-python
+```
+
+```bash
+pip install matplotlib
+```
+
+```bash
+python face_recognition.py
+```
+
+---
+
+# Expected Output
+
+Terminal:
+
+```plaintext
+Face is detected
+```
+
+Window output:
+
+* Image displayed
+* Rectangle around face
+* “Face Detected” text
+
+---
+
+# Important for Practical Exam
+
+If examiner asks:
+
+> “Did you use deep learning?”
+
+Say:
+
+> “This project uses OpenCV Haar Cascade Classifier for human face detection, which is a machine learning based approach commonly used in computer vision applications.”
+
+That answer is safe for viva.

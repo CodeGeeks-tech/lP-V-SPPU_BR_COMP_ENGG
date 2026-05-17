@@ -1,0 +1,147 @@
+# Viva Questions and Answers – Parallel BFS using OpenMP
+
+---
+
+## 1. What is BFS?
+
+Breadth First Search (BFS) is a graph traversal algorithm that visits vertices level by level starting from a source vertex.
+
+---
+
+## 2. Which data structure is used in BFS?
+
+Queue data structure is used in BFS.
+
+---
+
+## 3. Why is queue used in BFS?
+
+Queue follows FIFO order, which helps in level-wise traversal of graph nodes.
+
+---
+
+## 4. What is the time complexity of BFS?
+
+Time complexity is:
+
+```text
+O(V + E)
+```
+
+Where:
+
+* `V` = Number of vertices
+* `E` = Number of edges
+
+---
+
+## 5. What is the space complexity of BFS?
+
+Space complexity is:
+
+```text
+O(V + E)
+```
+
+---
+
+## 6. What is an adjacency list?
+
+Adjacency list is a graph representation where each vertex stores a list of its neighboring vertices.
+
+---
+
+## 7. Why is adjacency list preferred?
+
+Because it is memory efficient for sparse graphs.
+
+---
+
+## 8. What is OpenMP?
+
+OpenMP is an API used for parallel programming in C and C++ using multithreading.
+
+---
+
+## 9. Which header file is required for OpenMP?
+
+```cpp
+#include <omp.h>
+```
+
+---
+
+## 10. What is the purpose of `#pragma omp parallel for`?
+
+It parallelizes loop execution by dividing iterations among multiple threads.
+
+---
+
+## 11. Which part of the BFS code is parallelized?
+
+The traversal of adjacent vertices is parallelized.
+
+---
+
+## 12. What is parallel programming?
+
+Parallel programming is executing multiple tasks simultaneously using multiple processors or threads.
+
+---
+
+## 13. What is a thread?
+
+A thread is the smallest unit of execution within a process.
+
+---
+
+## 14. What is a race condition?
+
+Race condition occurs when multiple threads access shared data simultaneously causing incorrect results.
+
+---
+
+## 15. Why is `#pragma omp critical` used?
+
+It prevents multiple threads from accessing shared resources simultaneously.
+
+---
+
+## 16. Which shared resources are protected in this program?
+
+* Queue
+* Visited map
+
+---
+
+## 17. What type of graph is implemented in this code?
+
+Undirected graph.
+
+---
+
+## 18. How is an undirected graph created in the code?
+
+By adding edges in both directions:
+
+```cpp
+adj[u].push_back(v);
+adj[v].push_back(u);
+```
+
+---
+
+## 19. What is the advantage of Parallel BFS?
+
+It improves performance by processing neighboring vertices simultaneously.
+
+---
+
+## 20. What are the applications of BFS?
+
+* Shortest path finding
+* Web crawling
+* Social network analysis
+* Network routing
+* AI path finding
+* Recommendation systems

@@ -1,0 +1,87 @@
+# Parallel Computing
+
+Parallel computing is a technique in which multiple computations are performed simultaneously using multiple processors or cores. It helps in solving large and complex problems faster by dividing tasks into smaller subtasks that run concurrently. Parallel computing improves system performance, reduces execution time, and efficiently utilizes hardware resources. It is widely used in scientific computing, simulations, machine learning, and high-performance computing applications.
+
+---
+
+# MPI (Message Passing Interface)
+
+MPI is a standardized communication protocol used for parallel programming in distributed systems. It allows multiple processes to communicate and exchange data with each other using message passing techniques. MPI supports functions such as sending, receiving, scattering, and gathering data among processes. It is commonly used in cluster computing and high-performance computing environments for developing scalable parallel applications.
+
+---
+
+# Quick Sort Algorithm
+
+Quick Sort is a divide-and-conquer sorting algorithm that works by selecting a pivot element and partitioning the array into two parts: elements smaller than the pivot and elements greater than the pivot. The same process is recursively applied to the subarrays until the array becomes completely sorted. Quick Sort is efficient and widely used because its average time complexity is (O(n \log n)).
+
+---
+
+# Parallel Quick Sort
+
+Parallel Quick Sort is an extension of the traditional Quick Sort algorithm implemented using parallel computing techniques. In this approach, the input array is divided into smaller chunks and distributed among multiple processes. Each process independently sorts its assigned data in parallel. Finally, the sorted chunks are merged to produce the final sorted array. This approach improves performance for large datasets by utilizing multiple processors simultaneously.
+
+---
+
+# mpi4py
+
+`mpi4py` is a Python library that provides bindings for MPI. It enables Python programs to use MPI functionalities for parallel programming. Using `mpi4py`, developers can create distributed applications where multiple processes communicate efficiently. Functions like `COMM_WORLD`, `scatter()`, `gather()`, and `Get_rank()` are commonly used in MPI-based Python programs.
+
+---
+
+# Scatter Operation
+
+Scatter is an MPI communication operation used to distribute data from one root process to all participating processes. In this practical, the root process divides the array into chunks and sends one chunk to each process using `scatter()`. This helps in parallelizing the sorting task by allowing each process to work on different parts of the array simultaneously.
+
+---
+
+# Gather Operation
+
+Gather is an MPI communication operation used to collect data from all processes back to the root process. After each process sorts its assigned chunk, the sorted chunks are returned to the root process using `gather()`. The root process then merges all sorted chunks to produce the final sorted array.
+
+---
+
+# Process Rank
+
+In MPI, every process is assigned a unique identifier called rank. The rank helps distinguish processes during execution. Rank 0 is usually considered the root process, responsible for initializing data, distributing tasks, and collecting results. Other processes perform computations on their assigned data.
+
+---
+
+# Sequential Execution
+
+Sequential execution refers to executing a program using a single process or processor. In sequential Quick Sort, the entire array is sorted by one process without any parallelism. Sequential execution is simple to implement but may become slower for very large datasets.
+
+---
+
+# Parallel Execution
+
+Parallel execution refers to executing multiple parts of a program simultaneously using multiple processes. In this practical, parallel execution is achieved using MPI, where different processes sort different chunks of the array concurrently. Parallel execution can significantly reduce computation time for large datasets.
+
+---
+
+# Execution Time
+
+Execution time is the total time required by a program to complete its execution. In this practical, execution time is measured for both sequential and parallel Quick Sort implementations using `MPI.Wtime()`. Comparing execution times helps evaluate the efficiency of parallel processing.
+
+---
+
+# Speedup
+
+Speedup is a performance metric used to measure the improvement achieved through parallel computing. It is calculated as the ratio of sequential execution time to parallel execution time. A higher speedup value indicates better parallel performance. For small datasets, speedup may be low due to communication overhead.
+
+---
+
+# Communication Overhead
+
+Communication overhead is the extra time consumed in exchanging data between processes during parallel execution. In MPI-based applications, operations such as scattering and gathering data introduce communication overhead. For small datasets, this overhead may dominate computation time, making parallel execution slower than sequential execution.
+
+---
+
+# NumPy
+
+NumPy is a powerful Python library used for numerical and array-based computations. It provides efficient multidimensional array operations and mathematical functions. In this practical, NumPy arrays are used for storing data and performing array manipulations required for the Quick Sort implementation.
+
+---
+
+# High Performance Computing (HPC)
+
+High Performance Computing refers to the use of powerful computing systems and parallel processing techniques to solve complex computational problems efficiently. HPC systems use clusters, supercomputers, and distributed architectures to perform large-scale scientific and engineering computations. MPI is one of the most commonly used technologies in HPC environments.
